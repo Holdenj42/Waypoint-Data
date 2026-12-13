@@ -1,0 +1,58 @@
+[
+  {
+    "title": "The Art of Data Storytelling in Product Development",
+    "excerpt": "Numbers don't speak for themselves—they need a translator. Here's how I've learned to bridge the gap between raw data and actionable product insights.",
+    "content": "Data without context is just noise. After months of building dashboards that collected digital dust, I realized the problem wasn't the data—it was how I was presenting it.\n\nThe best data analysts aren't just number crunchers; we're storytellers. We take the messy, complex reality of user behavior and distill it into narratives that drive decisions. This means understanding not just what the data says, but what it means for the product, the users, and the business.\n\nI've learned to start every analysis with a question, not a query. What problem are we trying to solve? What decision are we trying to make? These questions shape everything that follows—from data collection to visualization to recommendation.\n\nThe magic happens in the translation layer. Taking payment flow analytics and turning them into insights about user friction. Converting dashboard metrics into product roadmap priorities. Transforming customer behavior patterns into growth strategies.\n\nThis is where my product management background becomes invaluable. I understand the pressures product teams face, the questions they're asking, and the format they need answers in. Data analysis isn't just about finding insights—it's about packaging them in ways that create action.\n\nBuilding trust with stakeholders means being transparent about limitations and confident about what the data actually tells us. It's the difference between being a data provider and being a strategic partner.",
+    "date": "August 20, 2025",
+    "readTime": "5 min read",
+    "tags": [
+      "data-storytelling",
+      "product",
+      "analytics"
+    ],
+    "author": "Holden Jahn",
+    "type": "insight"
+  },
+  {
+    "title": "Process Before Code: My Systematic Approach to Data Requests",
+    "excerpt": "Every data request starts the same way: with a conversation, not a SQL query. Here's the framework I use to ensure I'm solving the right problem.",
+    "content": "The worst data work I've done started with jumping straight into the code. The best work started with understanding the 'why' behind the ask.\n\nMy process is simple but deliberate: Sketch → Document → Build → Analyze. It sounds slower, but it's actually faster because it prevents the endless revision cycles that come from solving the wrong problem.\n\nFirst, I sketch out the problem in Excalidraw. Visual thinking helps me understand the data flows, identify edge cases, and spot potential issues before I write a single line of SQL. This is where my cross-functional experience shines—I can think through the product implications while mapping the technical requirements.\n\nThen I document everything in Confluence. The problem statement, the approach, the assumptions, the limitations. This isn't bureaucracy—it's insurance. Future me (and my teammates) will thank me for the context.\n\nOnly then do I start building. But because I've done the upfront work, the building phase is focused and efficient. I know exactly what I'm building and why.\n\nThe analysis phase is where insights emerge. But they're grounded in the problem we originally set out to solve, not just interesting patterns I happened to find in the data.\n\nThis systematic approach has transformed how I work with stakeholders. They see the thought process, understand the trade-offs, and trust the results because they were part of defining the problem.",
+    "date": "August 15, 2025",
+    "readTime": "3 min read",
+    "tags": [
+      "process",
+      "methodology",
+      "data-analysis"
+    ],
+    "author": "Holden Jahn",
+    "type": "insight"
+  },
+  {
+    "title": "Leverage Is Thoughtful Work with Outsized Impact",
+    "excerpt": "There's a kind of work that quietly multiplies. It's not louder or more visible, but it shapes outcomes across time and across teams.",
+    "content": "There's a kind of work that quietly multiplies. It's not louder or more visible, but it shapes outcomes across time and across teams. That kind of work is leverage: the art of getting the most value from the least input.\n\nLeverage isn't about shortcuts. It's about thoughtfulness. It's the discipline of asking not just what needs to be done, but what will matter the most, last the longest, and have the widest impact. That shift—from effort to impact—is what separates busyness from effectiveness.\n\nI don't always get this right. I still catch myself solving the immediate thing instead of stepping back to ask whether I'm working on the most leveraged problem. But I'm learning to pay more attention. I'm learning to ask better questions before I dive in.\n\nThe highest-leverage work requires saying no to good opportunities in favor of great ones. It means building systems instead of solving problems one at a time. It means teaching instead of just doing. It means creating frameworks that help others make better decisions independently.\n\nThis kind of work takes more upfront effort. It requires deeper thinking, better communication, and more patience. But it pays dividends over time through stronger foundations, clearer processes, healthier teams, and better outcomes. It takes discipline to find and protect it. It takes even more to say no to the good work in order to say yes to the highest-leverage work.\n\nI'm writing this mostly to remind myself. Because I need the reminder often. The goal isn't to do more. The goal is to do what matters most—and let that work carry its own weight.",
+    "date": "August 10, 2025",
+    "readTime": "4 min read",
+    "tags": [
+      "leadership",
+      "strategy",
+      "effectiveness"
+    ],
+    "author": "Holden Jahn",
+    "type": "insight"
+  },
+  {
+    "title": "The Uncomfortable Truth About Data-Driven Culture",
+    "excerpt": "Everyone wants to be 'data-driven' until the data contradicts their intuition. Building a truly analytical culture requires more than tools—it requires intellectual humility.",
+    "content": "Data-driven culture is a buzzword that most organizations claim to embrace but few actually practice. The real test isn't whether you use data in your decisions—it's whether you change your mind when the data disagrees with you.\n\nI've watched product teams commission analysis hoping to validate decisions they've already made. I've seen executives cherry-pick metrics that support their preferred strategy. I've been in meetings where compelling data was dismissed because it was 'just correlation.'\n\nTrue data-driven culture requires intellectual humility. It means being willing to be wrong, to change course, to admit when your hypothesis doesn't hold up. It means asking better questions, not just finding better answers.\n\nThe most valuable thing I can do as a data analyst isn't just provide accurate numbers—it's create an environment where those numbers can influence decisions, even uncomfortable ones.\n\nThis is why documentation matters. Why process matters. Why clear communication matters. Not because they're bureaucratic necessities, but because they create the conditions for honest, evidence-based decision making.\n\nBuilding this culture starts with modeling the behavior you want to see. Being transparent about uncertainty. Acknowledging when the data is incomplete. Celebrating when someone changes their mind based on new evidence.\n\nIt's slow work, but it's the only way to build organizations that actually learn and adapt based on what's really happening, not what we wish were happening.",
+    "date": "August 18, 2025",
+    "readTime": "7 min read",
+    "tags": [
+      "culture",
+      "leadership",
+      "decision-making"
+    ],
+    "author": "Holden Jahn",
+    "type": "insight"
+  }
+]
