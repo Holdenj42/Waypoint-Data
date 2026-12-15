@@ -1,5 +1,384 @@
 [
   {
+    "title": "Beyond the Semantic Layer: What Knowledge Graphs Bring to AI Analytics",
+    "excerpt": "A semantic layer gives AI consistent business metrics. A knowledge graph can help it understand how the things behind those metrics are connected.",
+    "tags": [
+      "semantic-layer",
+      "knowledge-graphs",
+      "ai",
+      "data-architecture"
+    ],
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "When I started working with SQL, dbt and Tableau, I spent a lot of time thinking about how data should be structured for reporting. As my work has moved into semantic modeling and AI-assisted analytics, the questions I ask have changed. I'm now interested in how we structure information so an AI assistant can navigate the business itself."
+      },
+      {
+        "type": "paragraph",
+        "text": "That curiosity has led me to knowledge graphs. I haven't built a production graph architecture; I'm exploring where one might add value alongside the analytical foundations I already work with."
+      },
+      {
+        "type": "heading",
+        "text": "Two different questions"
+      },
+      {
+        "type": "paragraph",
+        "text": "Imagine asking an assistant for monthly customer revenue. A semantic layer can expose a defined metric with the right grain, filters and aggregation. The dbt Semantic Layer is one example of centralizing those definitions so downstream applications reuse the same analytical logic."
+      },
+      {
+        "type": "paragraph",
+        "text": "Now imagine asking which customers depend on the same external supplier, which contracts cover the affected products, and how much revenue those customers represent. Relational SQL can answer that question too. But when the paths between entities are numerous, variable or evolving, an explicit graph can give a more natural way to explore them."
+      },
+      {
+        "type": "figure",
+        "src": "assets/insights/01-metrics-and-relationships.svg",
+        "alt": "A semantic metric connects revenue to defined dimensions; a knowledge graph connects a customer to a contract, products and supplier.",
+        "caption": "Conceptual comparison: metrics and relationships serve different questions, and often belong together."
+      },
+      {
+        "type": "heading",
+        "text": "The technologies I'm learning"
+      },
+      {
+        "type": "paragraph",
+        "text": "RDF represents facts as triples: subject, predicate and object. A statement could say that Customer A uses Product X and another that Product X depends on Supplier Y. SPARQL retrieves matching patterns in RDF data. SHACL checks whether RDF graphs meet defined constraints, such as requiring every contract to reference a customer. W3C publishes specifications for all three."
+      },
+      {
+        "type": "paragraph",
+        "text": "Neo4j takes a different approach by organizing data as a property graph, using nodes, relationships and properties and commonly querying with Cypher. RDF and property graphs aren't interchangeable. Before choosing one, I'd consider which data model, query language and governance requirements fit the use case."
+      },
+      {
+        "type": "heading",
+        "text": "A small experiment I'd build"
+      },
+      {
+        "type": "paragraph",
+        "text": "Start with a synthetic dataset containing customers, contracts, products and suppliers. Transform the entities in SQL or dbt, and model the relationships in either RDF or a property graph. Next, define a small set of questions that includes ordinary revenue aggregations and multi-hop relationships."
+      },
+      {
+        "type": "figure",
+        "src": "assets/insights/02-hybrid-architecture.svg",
+        "alt": "Tested warehouse entities feed both a semantic metric layer and graph retrieval. Authorized MCP tools give an assistant access to each, with evaluation against known results.",
+        "caption": "Proposed experiment, not a production deployment. Financial measurements remain governed; graph retrieval supplies relationship context."
+      },
+      {
+        "type": "paragraph",
+        "text": "I'd compare answers from a SQL-only workflow with a hybrid workflow. Are answers correct? Are the relationships traceable to the source data? Is the additional modeling worth the cost of synchronization and access controls? Where SQL is simpler, I'd keep SQL."
+      },
+      {
+        "type": "heading",
+        "text": "What this changes for analysts"
+      },
+      {
+        "type": "paragraph",
+        "text": "The exciting part isn't replacing the warehouse with a graph. It's recognizing that AI needs several kinds of context, and choosing the simplest representation for each. Defining metrics remains essential. Explicit relationships may help with questions about dependencies and connections. Neither guarantees reliable AI answers."
+      },
+      {
+        "type": "paragraph",
+        "text": "For anyone learning this space, start with a single business question and draw the entities on a whiteboard before installing another tool. That exercise might reveal whether you need a graph at all. It is also a reminder that the analyst's value isn't just in querying information, but in deciding what the information means."
+      }
+    ],
+    "sources": [
+      {
+        "title": "dbt Semantic Layer",
+        "url": "https://docs.getdbt.com/docs/use-dbt-semantic-layer/dbt-sl"
+      },
+      {
+        "title": "W3C: RDF 1.1 Concepts and Abstract Syntax",
+        "url": "https://www.w3.org/TR/rdf11-concepts/"
+      },
+      {
+        "title": "W3C: SPARQL 1.1 Query Language",
+        "url": "https://www.w3.org/TR/sparql11-query/"
+      },
+      {
+        "title": "W3C: SHACL",
+        "url": "https://www.w3.org/TR/shacl/"
+      },
+      {
+        "title": "Neo4j: What is a graph database?",
+        "url": "https://neo4j.com/docs/getting-started/graph-database/"
+      }
+    ],
+    "author": "Holden Jahn",
+    "date": "December 15, 2026",
+    "type": "insight",
+    "content": "When I started working with SQL, dbt and Tableau, I spent a lot of time thinking about how data should be structured for reporting. As my work has moved into semantic modeling and AI-assisted analytics, the questions I ask have changed. I'm now interested in how we structure information so an AI assistant can navigate the business itself.\n\nThat curiosity has led me to knowledge graphs. I haven't built a production graph architecture; I'm exploring where one might add value alongside the analytical foundations I already work with.\n\nTwo different questions\n\nImagine asking an assistant for monthly customer revenue. A semantic layer can expose a defined metric with the right grain, filters and aggregation. The dbt Semantic Layer is one example of centralizing those definitions so downstream applications reuse the same analytical logic.\n\nNow imagine asking which customers depend on the same external supplier, which contracts cover the affected products, and how much revenue those customers represent. Relational SQL can answer that question too. But when the paths between entities are numerous, variable or evolving, an explicit graph can give a more natural way to explore them.\n\nThe technologies I'm learning\n\nRDF represents facts as triples: subject, predicate and object. A statement could say that Customer A uses Product X and another that Product X depends on Supplier Y. SPARQL retrieves matching patterns in RDF data. SHACL checks whether RDF graphs meet defined constraints, such as requiring every contract to reference a customer. W3C publishes specifications for all three.\n\nNeo4j takes a different approach by organizing data as a property graph, using nodes, relationships and properties and commonly querying with Cypher. RDF and property graphs aren't interchangeable. Before choosing one, I'd consider which data model, query language and governance requirements fit the use case.\n\nA small experiment I'd build\n\nStart with a synthetic dataset containing customers, contracts, products and suppliers. Transform the entities in SQL or dbt, and model the relationships in either RDF or a property graph. Next, define a small set of questions that includes ordinary revenue aggregations and multi-hop relationships.\n\nI'd compare answers from a SQL-only workflow with a hybrid workflow. Are answers correct? Are the relationships traceable to the source data? Is the additional modeling worth the cost of synchronization and access controls? Where SQL is simpler, I'd keep SQL.\n\nWhat this changes for analysts\n\nThe exciting part isn't replacing the warehouse with a graph. It's recognizing that AI needs several kinds of context, and choosing the simplest representation for each. Defining metrics remains essential. Explicit relationships may help with questions about dependencies and connections. Neither guarantees reliable AI answers.\n\nFor anyone learning this space, start with a single business question and draw the entities on a whiteboard before installing another tool. That exercise might reveal whether you need a graph at all. It is also a reminder that the analyst's value isn't just in querying information, but in deciding what the information means.",
+    "readTime": "3 min read",
+    "series": "Beyond the Dashboard"
+  },
+  {
+    "title": "Giving AI Business Context Is Harder Than Giving It Data",
+    "excerpt": "Connecting an AI assistant to a database is only the first step. Reliable answers require metric definitions, governed tools and repeatable evaluation.",
+    "tags": [
+      "mcp",
+      "agentic-analytics",
+      "context-engineering",
+      "semantic-layer"
+    ],
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "Working with Tableau and semantic layers has changed the way I think about AI assistants. The early appeal of analytical AI was simple: ask a business question and get an answer without building another dashboard. The more I've explored MCP-enabled analytics, the more I've appreciated the work that needs to happen before that experience can be trusted."
+      },
+      {
+        "type": "paragraph",
+        "text": "Take an everyday question: how much revenue did we generate last month? To a human analyst, that question already carries assumptions. Is revenue gross or net? Are refunds included? Which date defines the month? Are we reporting at the customer, transaction or invoice level?"
+      },
+      {
+        "type": "heading",
+        "text": "Connectivity doesn't resolve ambiguity"
+      },
+      {
+        "type": "paragraph",
+        "text": "The Model Context Protocol (MCP) standardizes how AI applications interact with external capabilities, including tools and resources. An AI application can discover which tools a server exposes and invoke them when needed. But access to a warehouse doesn't establish what revenue means or which records a particular user is authorized to see."
+      },
+      {
+        "type": "paragraph",
+        "text": "This is why I think context engineering matters so much for analysts. Instead of hoping the perfect prompt fixes every question, design the environment that supplies the assistant with reusable, approved business definitions, a sensible set of tools and clear boundaries."
+      },
+      {
+        "type": "figure",
+        "src": "assets/insights/03-context-and-evals.svg",
+        "alt": "Raw SQL connection alone may leave ambiguous definitions. An alternative routes questions through a defined metric tool, permissions, and validation against trusted SQL.",
+        "caption": "Conceptual workflow. Governance reduces ambiguity; evaluation checks the remaining failures."
+      },
+      {
+        "type": "heading",
+        "text": "Design the analytical interface"
+      },
+      {
+        "type": "paragraph",
+        "text": "A practical starting point is a small set of business metrics with descriptions, time grains, documented exclusions and examples of when each metric should be used. Expose read-only query capabilities through approved tools rather than allowing an assistant to execute arbitrary SQL by default. Enforce identity and access at the actual tool and data source, not just in the prompt."
+      },
+      {
+        "type": "paragraph",
+        "text": "When a question is unclear, the assistant should be able to ask a clarifying question or explain why it cannot answer. A well-written response that uses the wrong definition is still a wrong answer."
+      },
+      {
+        "type": "heading",
+        "text": "Build a tiny evaluation suite"
+      },
+      {
+        "type": "paragraph",
+        "text": "Anthropic's published guide on agent evaluations distinguishes test cases, repeated trials, grading and traces. That framing translates nicely to analytics. Create ten questions with expected results from trusted SQL or dashboards. Include the straightforward questions and the awkward ones: missing filters, ambiguous metric names, an empty result and a restricted data request."
+      },
+      {
+        "type": "paragraph",
+        "text": "For each run, record the metric used, date range, numeric result and whether the tools enforced permissions. Compare against a fixed dataset and repeat each test several times. Count a result as correct only if the answer and analytical context agree with the expected outcome. Review a trace when it fails, and rerun the suite whenever you change the tools or model."
+      },
+      {
+        "type": "heading",
+        "text": "The part that excites me"
+      },
+      {
+        "type": "paragraph",
+        "text": "This looks a lot like familiar data engineering work: define the contract, build the interface, test it and improve it. Instead of testing only a model or dashboard, we're also testing how an assistant interacts with that infrastructure."
+      },
+      {
+        "type": "paragraph",
+        "text": "As someone learning to bridge analytics and AI, that feels like a natural next step. Data professionals have years of experience translating ambiguous business questions into trustworthy measurements. AI doesn't erase that work. It makes the work visible in a new place."
+      }
+    ],
+    "sources": [
+      {
+        "title": "MCP: Architecture overview",
+        "url": "https://modelcontextprotocol.io/docs/learn/architecture"
+      },
+      {
+        "title": "dbt Semantic Layer",
+        "url": "https://docs.getdbt.com/docs/use-dbt-semantic-layer/dbt-sl"
+      },
+      {
+        "title": "Anthropic: Demystifying evals for AI agents (Jan 9, 2026)",
+        "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents"
+      }
+    ],
+    "author": "Holden Jahn",
+    "date": "December 15, 2026",
+    "type": "insight",
+    "content": "Working with Tableau and semantic layers has changed the way I think about AI assistants. The early appeal of analytical AI was simple: ask a business question and get an answer without building another dashboard. The more I've explored MCP-enabled analytics, the more I've appreciated the work that needs to happen before that experience can be trusted.\n\nTake an everyday question: how much revenue did we generate last month? To a human analyst, that question already carries assumptions. Is revenue gross or net? Are refunds included? Which date defines the month? Are we reporting at the customer, transaction or invoice level?\n\nConnectivity doesn't resolve ambiguity\n\nThe Model Context Protocol (MCP) standardizes how AI applications interact with external capabilities, including tools and resources. An AI application can discover which tools a server exposes and invoke them when needed. But access to a warehouse doesn't establish what revenue means or which records a particular user is authorized to see.\n\nThis is why I think context engineering matters so much for analysts. Instead of hoping the perfect prompt fixes every question, design the environment that supplies the assistant with reusable, approved business definitions, a sensible set of tools and clear boundaries.\n\nDesign the analytical interface\n\nA practical starting point is a small set of business metrics with descriptions, time grains, documented exclusions and examples of when each metric should be used. Expose read-only query capabilities through approved tools rather than allowing an assistant to execute arbitrary SQL by default. Enforce identity and access at the actual tool and data source, not just in the prompt.\n\nWhen a question is unclear, the assistant should be able to ask a clarifying question or explain why it cannot answer. A well-written response that uses the wrong definition is still a wrong answer.\n\nBuild a tiny evaluation suite\n\nAnthropic's published guide on agent evaluations distinguishes test cases, repeated trials, grading and traces. That framing translates nicely to analytics. Create ten questions with expected results from trusted SQL or dashboards. Include the straightforward questions and the awkward ones: missing filters, ambiguous metric names, an empty result and a restricted data request.\n\nFor each run, record the metric used, date range, numeric result and whether the tools enforced permissions. Compare against a fixed dataset and repeat each test several times. Count a result as correct only if the answer and analytical context agree with the expected outcome. Review a trace when it fails, and rerun the suite whenever you change the tools or model.\n\nThe part that excites me\n\nThis looks a lot like familiar data engineering work: define the contract, build the interface, test it and improve it. Instead of testing only a model or dashboard, we're also testing how an assistant interacts with that infrastructure.\n\nAs someone learning to bridge analytics and AI, that feels like a natural next step. Data professionals have years of experience translating ambiguous business questions into trustworthy measurements. AI doesn't erase that work. It makes the work visible in a new place.",
+    "readTime": "3 min read",
+    "series": "Beyond the Dashboard"
+  },
+  {
+    "title": "Your Highest-Revenue Customer Might Not Be Your Best Customer",
+    "excerpt": "Revenue ranks customers by sales. Bringing the cost of serving them into the same analysis shows why a different ranking might lead to better decisions.",
+    "tags": [
+      "commercial-analytics",
+      "revenue",
+      "customer-strategy",
+      "data-visualization"
+    ],
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "As I've become more involved in revenue and retention analytics, I've learned to appreciate the difference between reporting performance and understanding the economics behind it. A dashboard can tell us which customers generate the most revenue, but it doesn't automatically tell us which relationships create the most value."
+      },
+      {
+        "type": "paragraph",
+        "text": "This became an interesting lens for me as I started thinking more about commercial strategy. What changes when we put the cost of serving a customer next to the revenue that customer generates?"
+      },
+      {
+        "type": "heading",
+        "text": "Two hypothetical customers"
+      },
+      {
+        "type": "paragraph",
+        "text": "Consider two entirely fictional customer accounts over one year. Customer A generates $120,000 in revenue and incurs $100,000 of attributable service costs. Customer B generates $80,000 in revenue and incurs $25,000 in costs. Subtracting those costs leaves A with $20,000 in contribution and B with $55,000."
+      },
+      {
+        "type": "figure",
+        "src": "assets/insights/04-revenue-vs-contribution.svg",
+        "alt": "Two horizontal bars on the same zero-based scale show Customer A revenue 120 thousand, cost 100 thousand, contribution 20 thousand; B revenue 80 thousand, cost 25 thousand, contribution 55 thousand.",
+        "caption": "Synthetic annual data. Customer B earns less revenue but produces $35,000 more contribution after the modeled costs."
+      },
+      {
+        "type": "paragraph",
+        "text": "A generates 50% more revenue, yet B generates 2.75 times the contribution after these modeled costs. That isn't a claim about any real customer; it's an illustration of how the choice of metric can change a ranking."
+      },
+      {
+        "type": "heading",
+        "text": "Build a customer economics model"
+      },
+      {
+        "type": "paragraph",
+        "text": "The workflow I'd recommend begins with a clear grain: one row per customer per month. Aggregate revenue and directly attributable expenses separately to that grain before joining them. Otherwise a one-to-many join can duplicate revenue or costs. Add categories such as variable infrastructure charges, product costs or measurable support effort, rather than assigning arbitrary overhead to individual customers."
+      },
+      {
+        "type": "paragraph",
+        "text": "Define customer contribution as net revenue minus the attributable costs included in the model. Divide contribution by net revenue for a margin rate when net revenue is positive. Distinguish observed costs from allocated estimates. Reconcile the underlying totals with finance, and use a sensitivity check to see if a customer's ranking changes under reasonable allocation assumptions."
+      },
+      {
+        "type": "heading",
+        "text": "Make the analysis useful to decision-makers"
+      },
+      {
+        "type": "paragraph",
+        "text": "A simple scatterplot with revenue on the horizontal axis and contribution margin on the vertical axis helps identify accounts that merit a closer look. I'd use color to call out unusually low-margin, high-revenue accounts, then drill into the cost components instead of immediately recommending price changes."
+      },
+      {
+        "type": "paragraph",
+        "text": "Profitability is not the only measure of customer value. Growth potential, customer acquisition costs, retention, strategic relationships and contractual obligations matter too. The contribution measure above isn't unrestricted net profit, and it doesn't account for every company cost. A more comprehensive analysis would explicitly model those additional factors."
+      },
+      {
+        "type": "heading",
+        "text": "My takeaway"
+      },
+      {
+        "type": "paragraph",
+        "text": "This is where I see analytics becoming part of commercial strategy. The best question isn't always which account made the most money. It's which decision becomes clearer when we examine the economics together."
+      },
+      {
+        "type": "paragraph",
+        "text": "For anyone who has built a revenue dashboard, try adding one well-defined cost measure and comparing the resulting customer rankings. Even a tiny, transparent model can make the conversation more useful than a larger dashboard built around the wrong metric."
+      }
+    ],
+    "sources": [],
+    "author": "Holden Jahn",
+    "date": "December 15, 2026",
+    "type": "insight",
+    "content": "As I've become more involved in revenue and retention analytics, I've learned to appreciate the difference between reporting performance and understanding the economics behind it. A dashboard can tell us which customers generate the most revenue, but it doesn't automatically tell us which relationships create the most value.\n\nThis became an interesting lens for me as I started thinking more about commercial strategy. What changes when we put the cost of serving a customer next to the revenue that customer generates?\n\nTwo hypothetical customers\n\nConsider two entirely fictional customer accounts over one year. Customer A generates $120,000 in revenue and incurs $100,000 of attributable service costs. Customer B generates $80,000 in revenue and incurs $25,000 in costs. Subtracting those costs leaves A with $20,000 in contribution and B with $55,000.\n\nA generates 50% more revenue, yet B generates 2.75 times the contribution after these modeled costs. That isn't a claim about any real customer; it's an illustration of how the choice of metric can change a ranking.\n\nBuild a customer economics model\n\nThe workflow I'd recommend begins with a clear grain: one row per customer per month. Aggregate revenue and directly attributable expenses separately to that grain before joining them. Otherwise a one-to-many join can duplicate revenue or costs. Add categories such as variable infrastructure charges, product costs or measurable support effort, rather than assigning arbitrary overhead to individual customers.\n\nDefine customer contribution as net revenue minus the attributable costs included in the model. Divide contribution by net revenue for a margin rate when net revenue is positive. Distinguish observed costs from allocated estimates. Reconcile the underlying totals with finance, and use a sensitivity check to see if a customer's ranking changes under reasonable allocation assumptions.\n\nMake the analysis useful to decision-makers\n\nA simple scatterplot with revenue on the horizontal axis and contribution margin on the vertical axis helps identify accounts that merit a closer look. I'd use color to call out unusually low-margin, high-revenue accounts, then drill into the cost components instead of immediately recommending price changes.\n\nProfitability is not the only measure of customer value. Growth potential, customer acquisition costs, retention, strategic relationships and contractual obligations matter too. The contribution measure above isn't unrestricted net profit, and it doesn't account for every company cost. A more comprehensive analysis would explicitly model those additional factors.\n\nMy takeaway\n\nThis is where I see analytics becoming part of commercial strategy. The best question isn't always which account made the most money. It's which decision becomes clearer when we examine the economics together.\n\nFor anyone who has built a revenue dashboard, try adding one well-defined cost measure and comparing the resulting customer rankings. Even a tiny, transparent model can make the conversation more useful than a larger dashboard built around the wrong metric.",
+    "readTime": "3 min read",
+    "series": "Beyond the Dashboard"
+  },
+  {
+    "title": "What Personal Fitness Data Can Teach Us About Building Better Analytics",
+    "excerpt": "A running log is a small but meaningful place to experiment with data modeling, time series and the context an AI assistant needs to interpret measurements.",
+    "tags": [
+      "data-experiments",
+      "time-series",
+      "claude",
+      "data-storytelling"
+    ],
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "One thing I enjoy about working in data is that the mindset doesn't disappear when I close my laptop. Running gives me a surprisingly interesting dataset to explore. I can track what happened on an individual run, but I'd also like to understand patterns across weeks and see which measurements are actually useful."
+      },
+      {
+        "type": "paragraph",
+        "text": "I've been thinking about using my Thanksgiving Turkey Trot as a baseline for a personal analytics project. This is a proposed experiment rather than a report of my training results. The goal is to practice a small, reproducible analytical workflow."
+      },
+      {
+        "type": "heading",
+        "text": "Start with a clean data model"
+      },
+      {
+        "type": "paragraph",
+        "text": "Strava provides ways to export activity data, including original files and bulk exports. I'd begin with an authorized copy of my own activity data, then use Python or SQL to standardize it into one row per activity. Fields might include distance, moving time, date, elevation gain and workout purpose, along with heart rate when available."
+      },
+      {
+        "type": "paragraph",
+        "text": "The most important decision is defining what each metric means. Pace should be based on a consistent choice of moving or elapsed time. Weekly distance should be a sum of activity distances, and a combined pace should use total time divided by total distance, not an unweighted average of individual paces. Missing measurements should remain missing rather than becoming zero."
+      },
+      {
+        "type": "figure",
+        "src": "assets/insights/05-personal-data-workflow.svg",
+        "alt": "Authorized activity export feeds a private cleaned activity table, then defined weekly metrics, a Tableau view and a limited aggregate dataset for Claude.",
+        "caption": "Proposed workflow. Keep precise locations, identifiers and sensitive raw activity records private."
+      },
+      {
+        "type": "heading",
+        "text": "Context makes comparisons meaningful"
+      },
+      {
+        "type": "paragraph",
+        "text": "Comparing every run against the previous run can be misleading. A short race, a hilly trail and an easy session aren't intended to measure the same thing. I would tag activity types and compare only reasonably similar runs before examining trends."
+      },
+      {
+        "type": "paragraph",
+        "text": "For an illustration, consider eight weeks of hypothetical comparable running sessions. A three-week rolling average smooths individual fluctuations, while the individual weeks remain visible so readers can see what was smoothed."
+      },
+      {
+        "type": "figure",
+        "src": "assets/insights/06-running-pace.svg",
+        "alt": "Eight synthetic weekly pace observations and their three-week rolling averages plotted on the same scale; lower minutes per mile indicate faster pace.",
+        "caption": "Synthetic data only. A rolling average summarizes observed values; it is not a forecast or medical measurement."
+      },
+      {
+        "type": "heading",
+        "text": "Explore the results with AI"
+      },
+      {
+        "type": "paragraph",
+        "text": "Once the model is defined, I'd use Tableau to inspect the trends and share only an approved, minimized aggregate with an AI assistant such as Claude. It could help me generate analytical questions or check how a calculation is defined. I'd independently verify numerical answers and withhold raw location traces and other sensitive data."
+      },
+      {
+        "type": "paragraph",
+        "text": "For a reproducible exercise, build a synthetic activity table with eight comparable weekly observations and calculate the trailing three-week average in SQL. Plot both series, deliberately add a slower week, and ask what additional context would be needed before interpreting the change."
+      },
+      {
+        "type": "heading",
+        "text": "Why I like this experiment"
+      },
+      {
+        "type": "paragraph",
+        "text": "The same habits apply to business analytics. Define the grain, preserve missing values, document context, compare like with like and don't let a trend line imply more certainty than the data supports. This is a small personal project, but it gives me a way to practice those habits without sharing customer or company data."
+      },
+      {
+        "type": "paragraph",
+        "text": "For me, that's one of the most rewarding parts of analytics: finding opportunities to apply the craft to questions I genuinely care about, and learning something about the way we measure the world along the way."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Strava Help Center: How do I export my Strava data?",
+        "url": "https://support.strava.com/en-us/articles/15401919-how-do-i-export-my-strava-data"
+      },
+      {
+        "title": "Strava Developer API reference",
+        "url": "https://developers.strava.com/docs/reference/"
+      }
+    ],
+    "author": "Holden Jahn",
+    "date": "December 15, 2026",
+    "type": "insight",
+    "content": "One thing I enjoy about working in data is that the mindset doesn't disappear when I close my laptop. Running gives me a surprisingly interesting dataset to explore. I can track what happened on an individual run, but I'd also like to understand patterns across weeks and see which measurements are actually useful.\n\nI've been thinking about using my Thanksgiving Turkey Trot as a baseline for a personal analytics project. This is a proposed experiment rather than a report of my training results. The goal is to practice a small, reproducible analytical workflow.\n\nStart with a clean data model\n\nStrava provides ways to export activity data, including original files and bulk exports. I'd begin with an authorized copy of my own activity data, then use Python or SQL to standardize it into one row per activity. Fields might include distance, moving time, date, elevation gain and workout purpose, along with heart rate when available.\n\nThe most important decision is defining what each metric means. Pace should be based on a consistent choice of moving or elapsed time. Weekly distance should be a sum of activity distances, and a combined pace should use total time divided by total distance, not an unweighted average of individual paces. Missing measurements should remain missing rather than becoming zero.\n\nContext makes comparisons meaningful\n\nComparing every run against the previous run can be misleading. A short race, a hilly trail and an easy session aren't intended to measure the same thing. I would tag activity types and compare only reasonably similar runs before examining trends.\n\nFor an illustration, consider eight weeks of hypothetical comparable running sessions. A three-week rolling average smooths individual fluctuations, while the individual weeks remain visible so readers can see what was smoothed.\n\nExplore the results with AI\n\nOnce the model is defined, I'd use Tableau to inspect the trends and share only an approved, minimized aggregate with an AI assistant such as Claude. It could help me generate analytical questions or check how a calculation is defined. I'd independently verify numerical answers and withhold raw location traces and other sensitive data.\n\nFor a reproducible exercise, build a synthetic activity table with eight comparable weekly observations and calculate the trailing three-week average in SQL. Plot both series, deliberately add a slower week, and ask what additional context would be needed before interpreting the change.\n\nWhy I like this experiment\n\nThe same habits apply to business analytics. Define the grain, preserve missing values, document context, compare like with like and don't let a trend line imply more certainty than the data supports. This is a small personal project, but it gives me a way to practice those habits without sharing customer or company data.\n\nFor me, that's one of the most rewarding parts of analytics: finding opportunities to apply the craft to questions I genuinely care about, and learning something about the way we measure the world along the way.",
+    "readTime": "3 min read",
+    "series": "Beyond the Dashboard"
+  },
+  {
     "title": "The Art of Data Storytelling in Product Development",
     "excerpt": "Numbers don't speak for themselves—they need a translator. Here's how I've learned to bridge the gap between raw data and actionable product insights.",
     "content": "Data without context is just noise. After months of building dashboards that collected digital dust, I realized the problem wasn't the data—it was how I was presenting it.\n\nThe best data analysts aren't just number crunchers; we're storytellers. We take the messy, complex reality of user behavior and distill it into narratives that drive decisions. This means understanding not just what the data says, but what it means for the product, the users, and the business.\n\nI've learned to start every analysis with a question, not a query. What problem are we trying to solve? What decision are we trying to make? These questions shape everything that follows—from data collection to visualization to recommendation.\n\nThe magic happens in the translation layer. Taking payment flow analytics and turning them into insights about user friction. Converting dashboard metrics into product roadmap priorities. Transforming customer behavior patterns into growth strategies.\n\nThis is where my product management background becomes invaluable. I understand the pressures product teams face, the questions they're asking, and the format they need answers in. Data analysis isn't just about finding insights—it's about packaging them in ways that create action.\n\nBuilding trust with stakeholders means being transparent about limitations and confident about what the data actually tells us. It's the difference between being a data provider and being a strategic partner.",
