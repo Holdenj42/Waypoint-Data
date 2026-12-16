@@ -1,5 +1,121 @@
 [
   {
+    "title": "Beyond the Trail: What 15 Miles in Big Bend Taught Me About Data",
+    "excerpt": "I hiked Lost Mine and Emory Peak in Big Bend. Rebuilding the routes with public terrain data revealed why distance alone tells only part of the story.",
+    "tags": [
+      "geospatial-analytics",
+      "data-visualization",
+      "python",
+      "personal-analytics"
+    ],
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "I hiked Lost Mine and Emory Peak in Big Bend National Park. Looking at those two hikes together gave me a chance to apply the same curiosity I bring to data analytics to something I enjoy outside of work. A number we usually use to describe a hike is how many miles it covers. I wanted to understand what that number leaves out."
+      },
+      {
+        "type": "paragraph",
+        "text": "The National Park Service lists Lost Mine at 4.8 miles round trip with 1,100 feet of elevation change, and Emory Peak at 10.5 miles with 2,500 feet of change. Together, that is about 15 miles and 3,600 feet of published elevation change across two hikes. Those are park estimates, so I wanted to look at the shape of each route underneath them."
+      },
+      {
+        "type": "heading",
+        "text": "Mapping the experience"
+      },
+      {
+        "type": "paragraph",
+        "text": "For this analysis, I used public NPS trail centerlines from a federal GIS copy and a USGS 3DEP digital elevation model covering the Chisos Mountains. The Emory route follows the Basin Loop connections, Pinnacles and the Emory Peak trail. Lost Mine follows its main trail to the overlook. Both routes are reconstructed as out-and-backs."
+      },
+      {
+        "type": "figure",
+        "src": "assets/insights/beyond-the-trail-what-15-miles-in-big-bend-taught-me-about-data-map.svg",
+        "alt": "Relief map of the Chisos Mountains with green Lost Mine and orange Emory Peak routes, outbound mile markers, turnarounds and a park boundary inset.",
+        "caption": "The two routes start in different places and follow different ridges. Markers show outbound miles. NPS GIS and USGS elevation data; reconstructed routes."
+      },
+      {
+        "type": "paragraph",
+        "text": "A map tells me where I went, but the terrain gives me another dimension to work with. Rendering the elevation surface in three dimensions reveals the ridges and valleys behind those winding lines. The illustrated paths are public trail geometry. I have no personal GPS trace in this analysis, so I cannot tell exactly where I stopped, how fast I moved or how far I walked on the actual days."
+      },
+      {
+        "type": "figure",
+        "src": "assets/insights/beyond-the-trail-what-15-miles-in-big-bend-taught-me-about-data-terrain.svg",
+        "alt": "Three-dimensional shaded terrain of the Chisos Mountains with both trail routes overlaid.",
+        "caption": "The surface is measured elevation, with twofold vertical exaggeration in this view and a small display offset for the routes."
+      },
+      {
+        "type": "heading",
+        "text": "A mile is not always the same effort"
+      },
+      {
+        "type": "paragraph",
+        "text": "Using Python, I calculated cumulative horizontal distance along the mapped lines, then sampled the elevation raster at 25-meter intervals. When I plotted the profiles on the same axes, the contrast became much clearer. Lost Mine climbs from roughly 5,740 feet to 6,800 feet at its mapped turnaround. Emory Peak starts lower, near 5,380 feet, then climbs to roughly 7,760 feet at the turnaround in the model."
+      },
+      {
+        "type": "figure",
+        "src": "assets/insights/beyond-the-trail-what-15-miles-in-big-bend-taught-me-about-data-elevation.svg",
+        "alt": "Round-trip elevation profiles for both routes in feet against cumulative miles, on shared axes.",
+        "caption": "The reconstructed centerlines total 4.59 and 9.92 miles, respectively. The difference from published mileages reflects geometry, route choices and measurement methods, with the exact causes unresolved."
+      },
+      {
+        "type": "paragraph",
+        "text": "The profiles also show how the climb is distributed. That matters more to me than dividing elevation change by total round-trip distance, which includes the downhill return. I split each outbound path into quarter-mile pieces and calculated the average grade: vertical change divided by horizontal distance."
+      },
+      {
+        "type": "figure",
+        "src": "assets/insights/beyond-the-trail-what-15-miles-in-big-bend-taught-me-about-data-grade.svg",
+        "alt": "Quarter-mile average outbound grades for each route with steepest sampled intervals highlighted.",
+        "caption": "Lost Mine peaks at 14.6% over miles 1.75–2.00, and Emory at 16.5% over miles 3.00–3.25, among complete quarter-mile windows in this model."
+      },
+      {
+        "type": "paragraph",
+        "text": "These averages help identify sustained climbs. The NPS describes a short rock scramble near the Emory summit, something a coarse elevation model and quarter-mile aggregation cannot faithfully represent. Footing, switchbacks, heat, fatigue and the descent all matter too. I would use this as a way to ask better questions about the hike, never as a substitute for trail guidance."
+      },
+      {
+        "type": "heading",
+        "text": "What I take back to analytics"
+      },
+      {
+        "type": "paragraph",
+        "text": "The thing I enjoy about projects like this is how quickly a familiar metric becomes more interesting when I add another layer of context. A single distance tells me how long the route is. Elevation tells me how that distance unfolds. Grade tells me where the climb is concentrated."
+      },
+      {
+        "type": "paragraph",
+        "text": "Anyone could repeat the approach with another trail or their own recorded GPX file. The next step I would like to try is aligning actual timestamps with these elevations to see how my pace changes on different grades. I would be careful about stops, GPS noise and other factors before attributing a slower pace to the terrain."
+      },
+      {
+        "type": "paragraph",
+        "text": "For now, the lesson is simple. I can keep the 15-mile summary and still acknowledge that it is only one view of the experience. The value of the data comes from understanding what happened within those miles."
+      }
+    ],
+    "sources": [
+      {
+        "title": "NPS · Lost Mine Trail",
+        "url": "https://www.nps.gov/places/lost-mine-trail.htm"
+      },
+      {
+        "title": "NPS · Emory Peak Trail",
+        "url": "https://www.nps.gov/places/emory-peak-trail.htm"
+      },
+      {
+        "title": "NPS Public Trails · federal cached GIS service (DOI, NPS, Esri)",
+        "url": "https://www.arcgis.com/home/item.html?id=eaeb1fa6d8d9467b890eda46057047e0"
+      },
+      {
+        "title": "USGS · 3DEP Elevation ImageServer",
+        "url": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer"
+      },
+      {
+        "title": "Big Bend park boundary · NPS Land Resources data via ArcGIS",
+        "url": "https://services6.arcgis.com/YPZZRcK4Jvh09Ovf/ArcGIS/rest/services/Most_Suitable_trails_WFL1/FeatureServer/3"
+      }
+    ],
+    "author": "Holden Jahn",
+    "date": "December 16, 2026",
+    "type": "insight",
+    "content": "I hiked Lost Mine and Emory Peak in Big Bend National Park. Looking at those two hikes together gave me a chance to apply the same curiosity I bring to data analytics to something I enjoy outside of work. A number we usually use to describe a hike is how many miles it covers. I wanted to understand what that number leaves out.\n\nThe National Park Service lists Lost Mine at 4.8 miles round trip with 1,100 feet of elevation change, and Emory Peak at 10.5 miles with 2,500 feet of change. Together, that is about 15 miles and 3,600 feet of published elevation change across two hikes. Those are park estimates, so I wanted to look at the shape of each route underneath them.\n\nMapping the experience\n\nFor this analysis, I used public NPS trail centerlines from a federal GIS copy and a USGS 3DEP digital elevation model covering the Chisos Mountains. The Emory route follows the Basin Loop connections, Pinnacles and the Emory Peak trail. Lost Mine follows its main trail to the overlook. Both routes are reconstructed as out-and-backs.\n\nA map tells me where I went, but the terrain gives me another dimension to work with. Rendering the elevation surface in three dimensions reveals the ridges and valleys behind those winding lines. The illustrated paths are public trail geometry. I have no personal GPS trace in this analysis, so I cannot tell exactly where I stopped, how fast I moved or how far I walked on the actual days.\n\nA mile is not always the same effort\n\nUsing Python, I calculated cumulative horizontal distance along the mapped lines, then sampled the elevation raster at 25-meter intervals. When I plotted the profiles on the same axes, the contrast became much clearer. Lost Mine climbs from roughly 5,740 feet to 6,800 feet at its mapped turnaround. Emory Peak starts lower, near 5,380 feet, then climbs to roughly 7,760 feet at the turnaround in the model.\n\nThe profiles also show how the climb is distributed. That matters more to me than dividing elevation change by total round-trip distance, which includes the downhill return. I split each outbound path into quarter-mile pieces and calculated the average grade: vertical change divided by horizontal distance.\n\nThese averages help identify sustained climbs. The NPS describes a short rock scramble near the Emory summit, something a coarse elevation model and quarter-mile aggregation cannot faithfully represent. Footing, switchbacks, heat, fatigue and the descent all matter too. I would use this as a way to ask better questions about the hike, never as a substitute for trail guidance.\n\nWhat I take back to analytics\n\nThe thing I enjoy about projects like this is how quickly a familiar metric becomes more interesting when I add another layer of context. A single distance tells me how long the route is. Elevation tells me how that distance unfolds. Grade tells me where the climb is concentrated.\n\nAnyone could repeat the approach with another trail or their own recorded GPX file. The next step I would like to try is aligning actual timestamps with these elevations to see how my pace changes on different grades. I would be careful about stops, GPS noise and other factors before attributing a slower pace to the terrain.\n\nFor now, the lesson is simple. I can keep the 15-mile summary and still acknowledge that it is only one view of the experience. The value of the data comes from understanding what happened within those miles.",
+    "readTime": "3 min read",
+    "series": "Beyond the Dashboard"
+  },
+  {
     "title": "Beyond the Semantic Layer: What Knowledge Graphs Bring to AI Analytics",
     "excerpt": "A semantic layer gives AI consistent business metrics. A knowledge graph can help it understand how the things behind those metrics are connected.",
     "tags": [
