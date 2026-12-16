@@ -8,6 +8,7 @@ function renderArticle(p){
   const blocks=p.blocks.map(b=>{
     if(b.type==='heading')return '<h3 class="article-heading">'+esc(b.text)+'</h3>';
     if(b.type==='paragraph')return '<p class="article-paragraph">'+esc(b.text)+'</p>';
+    if(b.type==='figure' && b.src==='assets/insights/beyond-the-trail-what-15-miles-in-big-bend-taught-me-about-data-terrain.svg')return '<figure class="article-figure" id="bend-model"><button type="button" aria-expanded="false" style="margin-bottom:14px;background:#0E5C45;color:white;border:0;padding:11px 16px;border-radius:6px;cursor:pointer">Explore in 3D</button><div><img loading="lazy" src="'+esc(b.src)+'" alt="'+esc(b.alt)+'"></div><figcaption>'+esc(b.caption)+'</figcaption></figure>';
     if(b.type==='figure' && /^assets\/insights\/[a-z0-9-]+\.svg$/.test(b.src))return '<figure class="article-figure"><img loading="lazy" src="'+esc(b.src)+'" alt="'+esc(b.alt)+'"><figcaption>'+esc(b.caption)+'</figcaption></figure>';
     return '';
   }).join('');
@@ -15,6 +16,26 @@ function renderArticle(p){
   return '<div class="article-body">'+blocks+(sources.length?'<h3 class="article-heading">References</h3><ul class="article-references">'+sources.map(s=>'<li><a href="'+esc(s.url)+'" target="_blank" rel="noopener noreferrer">'+esc(s.title)+'</a></li>').join('')+'</ul>':'')+'</div>';
 }
 function route(){let p=posts.find(p=>location.hash==='#article/'+slug(p));if(!p)return;$('#detail').innerHTML=`<div class="eyebrow">Published insight · ${esc(p.date)}</div><h2>${esc(p.title)}</h2><p class="note">${esc(p.author)} · ${esc(p.readTime)}</p>${renderArticle(p)}`;if(!$('#modal').open)$('#modal').showModal()}
+$('#detail').addEventListener('click',e=>{
+  const button=e.target.closest('#bend-model button');
+  if(!button)return;
+  const panel=button.nextElementSibling;
+  const opening=button.getAttribute('aria-expanded')==='false';
+  if(opening){
+    const frame=document.createElement('iframe');
+    frame.title='Interactive Big Bend terrain and elevation profiles';
+    frame.src='assets/insights/big-bend-3d.html';
+    frame.style.cssText='width:100%;height:940px;border:0;display:block';
+    panel.firstElementChild.style.display='none';
+    panel.append(frame);
+  }else{
+    panel.querySelector('iframe')?.remove();
+    panel.firstElementChild.style.display='';
+  }
+  button.textContent=opening?'Show still image':'Explore in 3D';
+  button.setAttribute('aria-expanded',String(opening));
+});
+$('#modal').addEventListener('close',()=>$('#bend-model iframe')?.remove());
 window.addEventListener('hashchange',route);$('#modal').addEventListener('close',()=>{if(location.hash.startsWith('#article/'))history.replaceState(null,'','#insights')});
 $('#cards').textContent='Loading published insights…';fetch('content/insights.json').then(r=>{if(!r.ok)throw Error('Content unavailable');return r.json()}).then(data=>{posts=data.sort((a,b)=>new Date(b.date)-new Date(a.date));render();route()}).catch(()=>{$('#cards').textContent='Published insights could not be loaded. Please refresh.'});
 function ask(q){let words=[...new Set(q.toLowerCase().match(/[a-z0-9]+/g)||[])].filter(w=>w.length>2&&!['the','and','how','what','does','can','about','for','with','why','are','you','from','where','find'].includes(w));let ranked=posts.map(p=>({p,score:words.reduce((n,w)=>n+5*Number((p.title+' '+p.tags.join(' ')).toLowerCase().includes(w))+2*Number(p.excerpt.toLowerCase().includes(w))+Number(p.content.toLowerCase().includes(w)),0)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score);let a=$('#answer');a.hidden=false;a.innerHTML=`<div class="eyebrow">Research assistant · Keyword search</div><h2>${esc(q)}</h2>`+(ranked.length?`<p>${esc(ranked[0].p.excerpt)}</p><h3>Published insights</h3>`+ranked.map(({p})=>`<div class="source"><div><strong>${esc(p.title)}</strong><small>${esc(p.date)}</small><p>${esc(p.excerpt)}</p></div><a href="#article/${slug(p)}">Read full article ↗</a></div>`).join(''):'<p>No matching published insights.</p>')+'<p class="note">Uses keyword matching and original article summaries; does not generate findings or query datasets.</p>';a.scrollIntoView({behavior:'smooth',block:'start'})}
