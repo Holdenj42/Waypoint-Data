@@ -1,5 +1,212 @@
 [
   {
+    "title": "The Data We Don't Need to Fetch Twice",
+    "excerpt": "What learning about Redis taught me about the next challenge for AI: making enterprise data available, fast, and worth reusing.",
+    "tags": [
+      "redis",
+      "cache",
+      "mcp",
+      "agentic-analytics",
+      "data-architecture"
+    ],
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "Most of my experience with databases has been on the analytical side. I think about how data gets modeled, how a metric gets defined, and how I can make it accessible to someone who doesn't write SQL."
+      },
+      {
+        "type": "paragraph",
+        "text": "Learning about Redis made me think differently about the other side of that problem: what happens once everyone starts asking for the data?"
+      },
+      {
+        "type": "paragraph",
+        "text": "I've spent a lot of time exploring what MCP connections can do for a data team. Connecting an AI assistant to APIs and a semantic layer makes it possible to ask questions about business performance without opening five different tools. But as more people use those connections, the same underlying data may get requested again and again."
+      },
+      {
+        "type": "paragraph",
+        "text": "That is what drew me to Redis. I had thought of it primarily as a fast database. I now see its potential as a layer that helps an application avoid doing work it has already done."
+      },
+      {
+        "type": "heading",
+        "text": "First, understand the cache."
+      },
+      {
+        "type": "paragraph",
+        "text": "A traditional database is excellent at storing the customer, the order, and the transaction. Redis is designed for quickly serving data, often from memory. An application can use Redis alongside the database to retain frequently accessed results instead of repeatedly retrieving them from the source."
+      },
+      {
+        "type": "paragraph",
+        "text": "Imagine looking up the same product in an online store. The first request has to find it. The next request might not."
+      },
+      {
+        "type": "figure",
+        "src": "assets/insights/the-data-we-don-t-need-to-fetch-twice-cache-aside.svg",
+        "alt": "Hand-drawn comparison of a first request with a cache miss and repeat request with a valid Redis cache hit that bypasses SQL.",
+        "caption": "Figure 1. The repeat request bypasses the database. In this proposed cache-aside example, a valid result avoids one source read. Entries expire or are invalidated as source data changes. Source: Redis cache-aside documentation [1]."
+      },
+      {
+        "type": "paragraph",
+        "text": "The important distinction is that Redis doesn't have to replace SQL. It can complement it. The source database remains responsible for the original information; the cache makes frequently needed information faster to access."
+      },
+      {
+        "type": "heading",
+        "text": "Now apply that to an AI data stack."
+      },
+      {
+        "type": "paragraph",
+        "text": "Consider a company that exposes sales data through Salesforce APIs and lets an AI assistant query governed business metrics through MCP. The pieces already solve different problems."
+      },
+      {
+        "type": "paragraph",
+        "text": "APIs expose data and actions. MCP lets the AI discover and invoke those tools. A semantic layer defines business metrics and filters. The warehouse calculates the metric. Redis can help serve a valid result without repeating the upstream work. The LLM still interprets the result."
+      },
+      {
+        "type": "paragraph",
+        "text": "When I use an AI assistant to analyze Salesforce or Tableau data, I think about whether it can access the right data and interpret the metric correctly. Redis illustrates another question worth asking: does the system really need to go back to the source every single time?"
+      },
+      {
+        "type": "paragraph",
+        "text": "Imagine the agent asks a governed analytics tool for this quarter's open pipeline. If another authorized request needs the exact same metric, filters, and sufficiently fresh result, caching that tool response could avoid another trip to the source. The agent can still reason over the returned data."
+      },
+      {
+        "type": "figure",
+        "src": "assets/insights/the-data-we-don-t-need-to-fetch-twice-ai-request.svg",
+        "alt": "Hand-drawn AI analytics flow with a cache check, miss path through MCP and semantic API and warehouse, and hit shortcut; both paths reach model reasoning.",
+        "caption": "Figure 2. Interactive tool-result caching. Under the illustrative timing assumptions, a miss takes 7.1 seconds and a hit takes 2.5 seconds. The source work disappears on a hit, but the reasoning step still happens. The simulator models access-separated cache entries; it does not imply that Redis automatically enforces row-level permissions."
+      },
+      {
+        "type": "heading",
+        "text": "Not all caches are the same."
+      },
+      {
+        "type": "paragraph",
+        "text": "One thing I found particularly interesting is that a cache can be useful at more than one point in this architecture. The same principle of reuse extends from records to tool calls to AI-generated responses."
+      },
+      {
+        "type": "figure",
+        "src": "assets/insights/the-data-we-don-t-need-to-fetch-twice-three-cache-patterns.svg",
+        "alt": "Three handwritten lanes show matching record keys, matching MCP tool calls, and meaning-matched questions and their different saved work.",
+        "caption": "Figure 3. Three different things can be cached: a record, a tool result, or a generated response. In this illustrative comparison, all cached results require appropriate scope and freshness. [1–3]"
+      },
+      {
+        "type": "paragraph",
+        "text": "Semantic caching is particularly interesting for AI applications. Redis LangCache can compare the meaning of a new prompt to previously stored prompts and provide an eligible cached response. A miss still goes through the model; a hit can bypass it."
+      },
+      {
+        "type": "paragraph",
+        "text": "For a support question, that makes intuitive sense. For something like live revenue, two requests that sound identical might differ in dates, access or data freshness. I would be much more comfortable caching the governed tool output with explicit rules than broadly reusing free-form financial answers just because the words sound alike."
+      },
+      {
+        "type": "heading",
+        "text": "Redis is becoming an AI context platform."
+      },
+      {
+        "type": "paragraph",
+        "text": "What surprised me most during my research was how much Redis's newer product direction relates to the data architecture I have been exploring. Redis introduced Iris in 2026 as a context engine for AI agents. The idea extends beyond speed: help agents retrieve tools, retain relevant context, and access fresh information."
+      },
+      {
+        "type": "paragraph",
+        "text": "Context Gateway brings registered MCP tools together through one endpoint, with opt-in tool-result caching and compression. Agent Memory preserves conversation events and longer-lived context. LangCache provides semantic response caching. Data Integration helps stream supported relational source changes into Redis for fast operational retrieval. None of them replaces the governed metric definition."
+      },
+      {
+        "type": "paragraph",
+        "text": "Consider the question: “Of those five accounts we just discussed, which have renewals next month?” Agent memory can help preserve which accounts “those” refers to. Context Gateway can help the agent find the appropriate tool. A governed metric or source API can supply the actual renewal data. Those are separate jobs, and that distinction is what makes the architecture interesting to me."
+      },
+      {
+        "type": "heading",
+        "text": "The economics of an AI-first data platform."
+      },
+      {
+        "type": "paragraph",
+        "text": "At a small scale, an additional API call might not seem like much. Now imagine thousands of people asking questions about revenue, customers, or operations every day. An AI assistant might call multiple tools just to answer one question."
+      },
+      {
+        "type": "paragraph",
+        "text": "Here is a simplified model of what happens when some of those repeated read calls can be served from a valid cache instead."
+      },
+      {
+        "type": "paragraph",
+        "text": "Try a simple model: 10,000 daily users × 20 questions per user × five upstream tool calls × 30 days = 30 million source calls a month. If 30% can safely be served from cache, the remaining calls would be 21 million: nine million avoided source calls. These inputs are synthetic, not a Redis benchmark or measured savings."
+      },
+      {
+        "type": "paragraph",
+        "text": "This is where the commercial value starts to become clear. Fewer redundant calls can mean less load on existing systems, lower latency, and potentially lower costs. But the most useful number isn't the highest hit rate. It's the highest safe hit rate."
+      },
+      {
+        "type": "paragraph",
+        "text": "Fast is not the same as trustworthy. Set freshness requirements for each metric and invalidate entries when the source changes. Keep identity, permissions, filters and tenant boundaries in the cache design. Cache read-only work; don't replay state-changing actions as if they were ordinary lookups. Measure latency, cost and correctness together."
+      },
+      {
+        "type": "heading",
+        "text": "What this means for the future of data."
+      },
+      {
+        "type": "paragraph",
+        "text": "For a long time, I have thought about data platforms in terms of storage, transformation, semantic modeling, and visualization. MCP has made me think more about the layer that connects those systems to AI."
+      },
+      {
+        "type": "paragraph",
+        "text": "Redis is making me think about another layer altogether: the layer that decides what needs to be retrieved now, what can be reused, and what context an agent should retain."
+      },
+      {
+        "type": "paragraph",
+        "text": "I still believe a strong semantic layer is essential. AI needs consistent business definitions, well-modeled data, and the right access controls. What's exciting is how technologies like Redis can complement that foundation once AI becomes a regular interface for asking questions."
+      },
+      {
+        "type": "paragraph",
+        "text": "The future of data isn't only about giving AI access to more information. It's about helping AI do less unnecessary work with the information it already has."
+      },
+      {
+        "type": "paragraph",
+        "text": "That is the part of the stack I want to keep learning about."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Redis documentation — Cache-aside",
+        "url": "https://redis.io/docs/latest/develop/use-cases/cache-aside/"
+      },
+      {
+        "title": "Redis documentation — Context Gateway",
+        "url": "https://redis.io/docs/latest/develop/ai/context-engine/context-gateway/"
+      },
+      {
+        "title": "gateway concepts",
+        "url": "https://redis.io/docs/latest/develop/ai/context-engine/context-gateway/concepts/"
+      },
+      {
+        "title": "Redis documentation — LangCache",
+        "url": "https://redis.io/docs/latest/develop/ai/langcache/"
+      },
+      {
+        "title": "semantic caching concepts",
+        "url": "https://redis.io/docs/latest/develop/ai/context-engine/langcache/concepts/"
+      },
+      {
+        "title": "Redis — Introducing Redis Iris",
+        "url": "https://redis.io/blog/context-is-all-you-need/"
+      },
+      {
+        "title": "current Iris documentation",
+        "url": "https://redis.io/docs/latest/develop/ai/context-engine/"
+      },
+      {
+        "title": "Redis documentation — Agent Memory",
+        "url": "https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/"
+      },
+      {
+        "title": "how Iris works",
+        "url": "https://redis.io/docs/latest/develop/ai/context-engine/concepts/"
+      }
+    ],
+    "author": "Holden Jahn",
+    "date": "December 18, 2026",
+    "type": "insight",
+    "content": "Most of my experience with databases has been on the analytical side. I think about how data gets modeled, how a metric gets defined, and how I can make it accessible to someone who doesn't write SQL.\n\nLearning about Redis made me think differently about the other side of that problem: what happens once everyone starts asking for the data?\n\nI've spent a lot of time exploring what MCP connections can do for a data team. Connecting an AI assistant to APIs and a semantic layer makes it possible to ask questions about business performance without opening five different tools. But as more people use those connections, the same underlying data may get requested again and again.\n\nThat is what drew me to Redis. I had thought of it primarily as a fast database. I now see its potential as a layer that helps an application avoid doing work it has already done.\n\nFirst, understand the cache.\n\nA traditional database is excellent at storing the customer, the order, and the transaction. Redis is designed for quickly serving data, often from memory. An application can use Redis alongside the database to retain frequently accessed results instead of repeatedly retrieving them from the source.\n\nImagine looking up the same product in an online store. The first request has to find it. The next request might not.\n\nThe important distinction is that Redis doesn't have to replace SQL. It can complement it. The source database remains responsible for the original information; the cache makes frequently needed information faster to access.\n\nNow apply that to an AI data stack.\n\nConsider a company that exposes sales data through Salesforce APIs and lets an AI assistant query governed business metrics through MCP. The pieces already solve different problems.\n\nAPIs expose data and actions. MCP lets the AI discover and invoke those tools. A semantic layer defines business metrics and filters. The warehouse calculates the metric. Redis can help serve a valid result without repeating the upstream work. The LLM still interprets the result.\n\nWhen I use an AI assistant to analyze Salesforce or Tableau data, I think about whether it can access the right data and interpret the metric correctly. Redis illustrates another question worth asking: does the system really need to go back to the source every single time?\n\nImagine the agent asks a governed analytics tool for this quarter's open pipeline. If another authorized request needs the exact same metric, filters, and sufficiently fresh result, caching that tool response could avoid another trip to the source. The agent can still reason over the returned data.\n\nNot all caches are the same.\n\nOne thing I found particularly interesting is that a cache can be useful at more than one point in this architecture. The same principle of reuse extends from records to tool calls to AI-generated responses.\n\nSemantic caching is particularly interesting for AI applications. Redis LangCache can compare the meaning of a new prompt to previously stored prompts and provide an eligible cached response. A miss still goes through the model; a hit can bypass it.\n\nFor a support question, that makes intuitive sense. For something like live revenue, two requests that sound identical might differ in dates, access or data freshness. I would be much more comfortable caching the governed tool output with explicit rules than broadly reusing free-form financial answers just because the words sound alike.\n\nRedis is becoming an AI context platform.\n\nWhat surprised me most during my research was how much Redis's newer product direction relates to the data architecture I have been exploring. Redis introduced Iris in 2026 as a context engine for AI agents. The idea extends beyond speed: help agents retrieve tools, retain relevant context, and access fresh information.\n\nContext Gateway brings registered MCP tools together through one endpoint, with opt-in tool-result caching and compression. Agent Memory preserves conversation events and longer-lived context. LangCache provides semantic response caching. Data Integration helps stream supported relational source changes into Redis for fast operational retrieval. None of them replaces the governed metric definition.\n\nConsider the question: “Of those five accounts we just discussed, which have renewals next month?” Agent memory can help preserve which accounts “those” refers to. Context Gateway can help the agent find the appropriate tool. A governed metric or source API can supply the actual renewal data. Those are separate jobs, and that distinction is what makes the architecture interesting to me.\n\nThe economics of an AI-first data platform.\n\nAt a small scale, an additional API call might not seem like much. Now imagine thousands of people asking questions about revenue, customers, or operations every day. An AI assistant might call multiple tools just to answer one question.\n\nHere is a simplified model of what happens when some of those repeated read calls can be served from a valid cache instead.\n\nTry a simple model: 10,000 daily users × 20 questions per user × five upstream tool calls × 30 days = 30 million source calls a month. If 30% can safely be served from cache, the remaining calls would be 21 million: nine million avoided source calls. These inputs are synthetic, not a Redis benchmark or measured savings.\n\nThis is where the commercial value starts to become clear. Fewer redundant calls can mean less load on existing systems, lower latency, and potentially lower costs. But the most useful number isn't the highest hit rate. It's the highest safe hit rate.\n\nFast is not the same as trustworthy. Set freshness requirements for each metric and invalidate entries when the source changes. Keep identity, permissions, filters and tenant boundaries in the cache design. Cache read-only work; don't replay state-changing actions as if they were ordinary lookups. Measure latency, cost and correctness together.\n\nWhat this means for the future of data.\n\nFor a long time, I have thought about data platforms in terms of storage, transformation, semantic modeling, and visualization. MCP has made me think more about the layer that connects those systems to AI.\n\nRedis is making me think about another layer altogether: the layer that decides what needs to be retrieved now, what can be reused, and what context an agent should retain.\n\nI still believe a strong semantic layer is essential. AI needs consistent business definitions, well-modeled data, and the right access controls. What's exciting is how technologies like Redis can complement that foundation once AI becomes a regular interface for asking questions.\n\nThe future of data isn't only about giving AI access to more information. It's about helping AI do less unnecessary work with the information it already has.\n\nThat is the part of the stack I want to keep learning about.",
+    "readTime": "5 min read",
+    "series": "Beyond the Dashboard"
+  },
+  {
     "title": "Beyond the Trail: What 15 Miles in Big Bend Taught Me About Data",
     "excerpt": "I hiked Lost Mine and Emory Peak in Big Bend. Rebuilding the routes with public terrain data revealed why distance alone tells only part of the story.",
     "tags": [
