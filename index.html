@@ -1,12 +1,19 @@
 <!doctype html><html lang="en"><head>
-<!-- Google Tag Manager: site-wide container -->
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NMPHHZG2"></script>
+<!-- Waypoint measurement: existing Tag Manager container and direct GA4 destination.
+     Keep GA4 configured here only; do not add another GA4 config/event tag for
+     this same measurement ID inside GTM, as that could double-count events. -->
 <script>
 window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
+function gtag(){window.dataLayer.push(arguments);}
 gtag('js', new Date());
+gtag('config', 'G-6R7PCGHKKR', {
+  allow_google_signals: false,
+  allow_ad_personalization_signals: false
+});
 </script>
-<!-- End Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NMPHHZG2"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6R7PCGHKKR"></script>
+<!-- End Waypoint measurement -->
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Waypoint Data — Open research</title><style>
 :root{--green:#0E5C45;--dark:#062F25;--orange:#FF6A00;--sage:#CFE4D8;--mist:#F5F7F4;--ink:#202B28}*{box-sizing:border-box}body{margin:0;font:16px/1.65 Inter,system-ui,sans-serif;color:var(--ink);background:white}button,input{font:inherit}button,a{cursor:pointer}a{color:var(--green);text-decoration:none}button{border:0;background:var(--green);color:white;border-radius:7px;padding:10px 18px}button:hover{filter:brightness(.92)}header{border-bottom:1px solid #e5ebe6;position:sticky;top:0;background:#fff;z-index:4}nav{max-width:1160px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:17px 24px;gap:20px}nav img{width:150px;display:block;filter:contrast(1.08);mix-blend-mode:multiply}nav .links{display:flex;gap:24px;align-items:center;font-size:14px}main{max-width:1120px;margin:auto;padding:0 24px}section{scroll-margin-top:100px}.hero{text-align:center;padding:88px 0 65px;position:relative;overflow:hidden}.hero>*{position:relative}.eyebrow{font-size:11px;font-weight:750;letter-spacing:2px;color:var(--green);text-transform:uppercase}.eyebrow:before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--orange);margin-right:9px}h1,h2,h3{color:var(--dark);line-height:1.12;letter-spacing:-.035em}h1{font-size:clamp(40px,6vw,70px);margin:18px 0}h2{font-size:32px;margin:8px 0}h3{font-size:22px;margin:12px 0}p{margin:10px 0;color:#52665d}.hero p{max-width:650px;margin:0 auto 30px}.search{display:flex;max-width:780px;margin:auto;border:1px solid #b5c9be;border-radius:14px;padding:9px;box-shadow:0 12px 40px #062f250b;background:white;gap:8px}.search input{border:0;outline:0;flex:1;min-width:0;padding:12px;color:var(--dark)}.search:focus-within{outline:2px solid var(--green)}.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:20px auto}.chip{background:white;color:var(--green);border:1px solid #dce7df;font-size:12px;padding:7px 12px;border-radius:30px}.note{font-size:12px;color:#65766e}.contours{position:absolute!important;inset:0;width:100%;height:100%;opacity:.24;pointer-events:none}.answer{max-width:850px;margin:0 auto 50px;border:1px solid #dbe7de;padding:30px;border-radius:14px;box-shadow:0 12px 35px #062f2509}.answer[hidden]{display:none}.source{border-top:1px solid #e0e8e2;padding:14px 0;display:flex;justify-content:space-between;gap:12px;align-items:center}.source small{display:block;color:#64776b}.section{padding:44px 0;border-top:1px solid #e3ebe5}.heading{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:24px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.card{border:1px solid #e1e9e3;border-radius:10px;overflow:hidden;background:white}.cardbody{padding:20px}.art{height:150px;background:var(--mist);display:flex;align-items:center;justify-content:center}.art svg{width:90%;height:90%}.tag{font-size:11px;color:var(--green);font-weight:700;letter-spacing:1px}.row{display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid #e3ebe5;padding:18px 0}.row p{margin:2px 0;font-size:14px}.row strong{color:var(--dark)}.outline{background:white;border:1px solid #b9cec0;color:var(--green)}.philosophy{background:var(--mist);padding:38px;border-radius:12px;display:grid;grid-template-columns:1fr 1fr;gap:30px}.philosophy svg{width:100%;align-self:center}footer{border-top:1px solid #e3ebe5;margin-top:40px;padding:30px 24px;text-align:center;font-size:13px;color:#60746a}dialog{border:1px solid #cfe4d8;border-radius:14px;max-width:700px;width:calc(100% - 32px);padding:30px;color:var(--ink)}dialog{max-height:85vh;overflow:auto}button:disabled{opacity:.55;cursor:not-allowed}a:focus-visible,button:focus-visible{outline:2px solid var(--orange);outline-offset:3px}dialog::backdrop{background:#062f2577}.close{float:right}.filter{display:flex;gap:8px;flex-wrap:wrap}.active{background:var(--green);color:white}.newsletter{display:flex;gap:8px;max-width:520px}.newsletter input{flex:1;min-width:0;border:1px solid #c4d6ca;padding:10px;border-radius:6px}@media(max-width:760px){nav{flex-wrap:wrap;justify-content:center}nav .links{gap:12px;flex-wrap:wrap;justify-content:center}.hero{padding:55px 0 35px}.grid,.philosophy{grid-template-columns:1fr}.heading{align-items:start;flex-direction:column}.row{align-items:start}.answer{padding:20px}.search button{padding:8px}.section{scroll-margin-top:150px}}.article-body{margin-top:22px}.article-heading{font-size:22px;margin:28px 0 10px;letter-spacing:-.02em}.article-paragraph{color:var(--ink);font-size:16px;line-height:1.75;margin:14px 0;white-space:pre-wrap}.article-figure{margin:26px 0;padding:14px 0;border-top:1px solid #e3ebe5;border-bottom:1px solid #e3ebe5}.article-figure img{width:100%;height:auto;display:block}.article-figure figcaption{font-size:13px;color:#60746a;line-height:1.5;margin:8px 4px 0}.article-references{padding-left:20px;font-size:14px;line-height:1.55}.article-references li{margin:8px 0}.article-references a{text-decoration:underline;text-underline-offset:3px}
 /* Only the Redis figure: no changes to other article styles. */
@@ -48,8 +55,8 @@ function trackInsightView(p){
   const id=slug(p);
   if(activeInsightSlug===id)return;
   activeInsightSlug=id;
-  window.dataLayer.push({
-    event:'insight_view',
+  gtag('event','insight_view',{
+    send_to:'G-6R7PCGHKKR',
     insight_slug:id,
     insight_title:p.title,
     insight_publish_date:p.date,
