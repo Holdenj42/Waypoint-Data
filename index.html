@@ -188,6 +188,47 @@ dialog{width:min(960px,calc(100vw - 36px));max-height:90vh}
 @media(max-width:620px){.hero{min-height:600px}.nav-row{gap:9px}.search input{font-size:16px}.filter{min-height:40px}.hero-result{min-height:44px}.suggestions button{min-height:37px}.modal-top button{width:42px;height:42px}.mobile-menu{width:42px;height:42px}.signup small{white-space:normal}.chart-unit{white-space:normal;text-align:right}}
 @media(max-width:360px){.wrap{padding:0 15px}.logo img{width:114px}.nav-cta{padding:10px 9px}.hero h1{font-size:46px}.search input{font-size:16px}.search button{padding:12px 9px}.hero-copy p{max-width:100%}.chart-head{gap:7px}.chart-head h3{font-size:20px}.chart-unit{font-size:9px}.chart-takeaway strong{font-size:29px}.chart-track .bar{font-size:10px}.chart-legend{gap:10px}.article-heading{overflow-wrap:anywhere}}
 
+
+/* Photo-journal blocks: scoped to the new insight. */
+.modal-copy .journal-map{padding:0;background:#f0f3e9}
+.modal-copy .journal-map figcaption{padding:0 11px 10px;margin:8px 0 0}
+.journal-map .journal-map-link{display:inline-block;margin:0 12px 12px;font-size:12px;font-weight:700;color:var(--forest);text-decoration:underline;text-underline-offset:3px}
+.journal-gallery{margin:6px 0 14px}
+.journal-gallery .gallery-meta{display:flex;justify-content:space-between;gap:12px;align-items:center;margin:4px 0 11px;color:var(--forest);font-weight:650;font-size:12px}
+.journal-gallery .gallery-meta time{color:#9c420f;text-transform:uppercase;font-size:11px;letter-spacing:.06em}
+.journal-gallery .gallery-board{border:1px solid var(--line);border-radius:10px;background:#eef2eb;padding:13px 13px 0}
+.journal-gallery .journal-stack{height:clamp(245px,40vw,395px);position:relative;isolation:isolate;margin:0 0 10px}
+.journal-gallery .journal-card{position:absolute;width:55%;height:55%;padding:5px;overflow:hidden;background:white;border:1px solid #d8e0d6;border-radius:5px;box-shadow:0 5px 13px #173d302d;cursor:zoom-in}
+.journal-gallery .journal-card img{width:100%;height:100%;object-fit:cover;object-position:var(--pos);max-width:none;display:block;border-radius:2px}
+.journal-gallery .journal-card:nth-child(1){left:1%;top:2%;transform:rotate(-5deg);z-index:3}
+.journal-gallery .journal-card:nth-child(2){right:1%;top:1%;transform:rotate(4deg);z-index:2}
+.journal-gallery .journal-card:nth-child(3){left:3%;bottom:1%;transform:rotate(3deg);z-index:2}
+.journal-gallery .journal-card:nth-child(4){right:2%;bottom:1%;transform:rotate(-4deg);z-index:3}
+.journal-gallery .stack-3 .journal-card:nth-child(3){width:62%;height:60%;left:17%;bottom:0;z-index:4}
+.journal-gallery .stack-5 .journal-card{width:45%;height:53%}
+.journal-gallery .stack-5 .journal-card:nth-child(1){left:0;top:1%;transform:rotate(-5deg);z-index:3}
+.journal-gallery .stack-5 .journal-card:nth-child(2){left:28%;right:auto;top:0;transform:rotate(2deg);z-index:4}
+.journal-gallery .stack-5 .journal-card:nth-child(3){left:auto;right:0;top:3%;bottom:auto;transform:rotate(5deg);z-index:3}
+.journal-gallery .stack-5 .journal-card:nth-child(4){left:8%;right:auto;top:auto;bottom:0;transform:rotate(-3deg);z-index:5}
+.journal-gallery .stack-5 .journal-card:nth-child(5){right:8%;bottom:0;transform:rotate(3deg);z-index:5}
+.journal-gallery .journal-card:focus-visible{outline:3px solid var(--orange);outline-offset:3px;z-index:7}
+.journal-gallery .journal-hover{position:absolute;inset:0;z-index:12;pointer-events:none;display:flex;flex-direction:column;justify-content:center;align-items:center;background:#0d392cf5;border-radius:7px;padding:10px;color:#fff}
+.journal-gallery .journal-hover[hidden]{display:none}
+.journal-gallery .journal-hover img{width:100%;height:calc(100% - 26px);min-height:0;object-fit:contain}
+.journal-gallery .journal-hover span{font-size:12px;line-height:1.3;text-align:center;margin-top:6px}
+.journal-gallery .gallery-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid #d4ddcf;padding:10px 0;font-size:11px;color:var(--muted)}
+.journal-gallery .gallery-foot button{font-size:11px;font-weight:700;color:var(--forest);padding:6px 10px;border:1px solid #b9cabb;border-radius:20px;background:#fff}
+.journal-gallery .gallery-mobile{display:none}
+.journal-gallery .gallery-route{font-size:12px;color:var(--forest);font-weight:650;line-height:1.5;margin:10px 0}
+#journalViewer{width:min(920px,calc(100vw - 24px));max-height:95vh;background:#0d392c;color:#fff;border:0;border-radius:12px;padding:13px;overflow:auto}
+#journalViewer::backdrop{background:#071d17e8}
+#journalViewer .journal-viewer-head,#journalViewer .journal-viewer-foot{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#journalViewer .journal-viewer-head{padding:0 0 10px;font-size:13px;line-height:1.4}
+#journalViewer .journal-viewer-image{display:block;width:100%;height:min(72vh,700px);object-fit:contain;background:#09271f;border-radius:6px}
+#journalViewer .journal-viewer-foot{padding-top:10px;font-size:12px}
+#journalViewer button{background:#fff;color:var(--forest);padding:8px 12px;border-radius:20px;white-space:nowrap;font-size:12px;font-weight:700}
+@media(max-width:760px){.journal-gallery .journal-stack{height:285px}.journal-gallery .gallery-board{padding:10px 9px 0}.journal-gallery .gallery-meta{font-size:11px}.journal-gallery .gallery-foot{font-size:10px;gap:6px}.journal-gallery .gallery-desktop{display:none}.journal-gallery .gallery-mobile{display:inline}.journal-gallery .journal-hover{display:none!important}#journalViewer .journal-viewer-image{height:66vh}}
+
 </style>
 </head>
 <body id="top">
@@ -254,6 +295,7 @@ dialog{width:min(960px,calc(100vw - 36px));max-height:90vh}
 </main>
 <footer class="footer"><div class="wrap"><span>Waypoint Data · Independent research and visual storytelling</span><a href="#top">Back to top ↑</a></div></footer>
 <dialog id="articleDialog" aria-labelledby="articleTitle"><div class="modal-top"><span>Waypoint journal · Published insight</span><button type="button" aria-label="Close article" id="closeDialog">×</button></div><div class="modal-copy" id="modalContent"></div></dialog>
+<dialog id="journalViewer" aria-labelledby="journalPhotoTitle"><div class="journal-viewer-head"><strong id="journalPhotoTitle"></strong><button type="button" id="journalPhotoClose" aria-label="Close photograph">Close ×</button></div><img class="journal-viewer-image" id="journalPhotoImage" alt=""><div class="journal-viewer-foot"><button type="button" id="journalPhotoPrev">← Previous</button><span id="journalPhotoCount" aria-live="polite"></span><button type="button" id="journalPhotoNext">Next →</button></div></dialog>
 <script>
 let posts=[];
 let loadState='loading';
@@ -459,14 +501,63 @@ function renderInsightFigure(b){
   if(b.src.endsWith('beyond-the-trail-what-15-miles-in-big-bend-taught-me-about-data-terrain.svg')){
     return '<figure class="article-figure" id="bend-model"><button type="button" class="bend-toggle" aria-expanded="false">Explore in 3D ↗</button><div class="bend-panel">'+image+'</div><figcaption>'+escapeHTML(b.caption||'')+'</figcaption></figure>';
   }
+  if(b.fullSize)return '<figure class="article-figure journal-map">'+image+'<figcaption>'+escapeHTML(b.caption||'')+'</figcaption><a class="journal-map-link" href="'+escapeHTML(src)+'" target="_blank" rel="noopener noreferrer">View full-size map ↗</a></figure>';
   return '<figure class="article-figure">'+image+'<figcaption>'+escapeHTML(b.caption||'')+'</figcaption></figure>';
 }
+
+function renderPhotoGallery(b){
+  const photos=Array.isArray(b.photos)?b.photos.filter(p=>p&&validFigurePath(p.src)).slice(0,5):[];
+  if(!photos.length)return '';
+  const cards=photos.map((p,i)=>{
+    const pos=typeof p.position==='string'&&/^\d{1,3}% \d{1,3}%$/.test(p.position)?p.position:'50% 50%';
+    const alt=escapeHTML(p.alt||'Trip photograph');
+    return '<button class="journal-card" type="button" style="--pos:'+pos+'" aria-label="View '+alt+'" data-gallery-index="'+i+'"><img loading="lazy" decoding="async" src="'+escapeHTML(p.src)+'" alt="'+alt+'"></button>';
+  }).join('');
+  return '<figure class="journal-gallery"><div class="gallery-meta"><time>'+escapeHTML(b.date||'')+'</time><span>'+escapeHTML(b.label||'')+'</span></div><div class="gallery-board"><div class="journal-stack stack-'+photos.length+'">'+cards+'<div class="journal-hover" hidden aria-hidden="true"><img alt=""><span></span></div></div><div class="gallery-foot"><span>'+photos.length+' photos</span><button type="button" class="gallery-open">View all photos</button><span class="gallery-desktop">Hover to preview</span><span class="gallery-mobile">Tap to enlarge</span></div></div><figcaption class="gallery-route">'+escapeHTML(b.route||'')+'</figcaption></figure>';
+}
+let journalPhotos=[],journalIndex=0,journalReturn=null;
+function showJournalPhoto(i){
+ if(!journalPhotos.length)return;
+ journalIndex=(i+journalPhotos.length)%journalPhotos.length;
+ const im=journalPhotos[journalIndex].querySelector('img');
+ $('journalPhotoImage').src=im.getAttribute('src');$('journalPhotoImage').alt=im.alt;
+ $('journalPhotoTitle').textContent=im.alt;
+ $('journalPhotoCount').textContent=(journalIndex+1)+' / '+journalPhotos.length;
+}
+function initPhotoJournal(){
+ document.querySelectorAll('#modalContent .journal-gallery').forEach(gallery=>{
+  const cards=[...gallery.querySelectorAll('.journal-card')];
+  const preview=gallery.querySelector('.journal-hover');
+  const previewImage=preview.querySelector('img'),previewCaption=preview.querySelector('span');
+  const show=(card)=>{const im=card.querySelector('img');previewImage.src=im.getAttribute('src');previewCaption.textContent=im.alt;preview.hidden=false};
+  const hide=()=>{preview.hidden=true};
+  const open=(i,trigger)=>{hide();journalPhotos=cards;journalReturn=trigger;showJournalPhoto(i);$('journalViewer').showModal()};
+  cards.forEach((card,i)=>{
+    card.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')show(card)});
+    card.addEventListener('pointerleave',hide);
+    card.addEventListener('focus',()=>show(card));
+    card.addEventListener('blur',hide);
+    card.addEventListener('click',()=>open(i,card));
+  });
+  const all=gallery.querySelector('.gallery-open');all.addEventListener('click',()=>open(0,all));
+ });
+}
+$('journalPhotoClose').addEventListener('click',()=>$('journalViewer').close());
+$('journalPhotoPrev').addEventListener('click',()=>showJournalPhoto(journalIndex-1));
+$('journalPhotoNext').addEventListener('click',()=>showJournalPhoto(journalIndex+1));
+$('journalViewer').addEventListener('keydown',e=>{
+ if(e.key==='ArrowLeft'){e.preventDefault();showJournalPhoto(journalIndex-1)}
+ if(e.key==='ArrowRight'){e.preventDefault();showJournalPhoto(journalIndex+1)}
+});
+$('journalViewer').addEventListener('close',()=>{journalReturn?.focus();journalReturn=null;$('journalPhotoImage').removeAttribute('src')});
+
 function renderFullArticle(p){
   if(!Array.isArray(p.blocks))return '<div class="legacy-body">'+escapeHTML(p.content)+'</div>';
   const body=p.blocks.map(b=>{
     if(b.type==='heading')return '<h3 class="article-heading">'+escapeHTML(b.text)+'</h3>';
     if(b.type==='paragraph')return '<p class="article-paragraph">'+escapeHTML(b.text)+'</p>';
     if(b.type==='figure')return renderInsightFigure(b);
+    if(b.type==='photoGallery')return renderPhotoGallery(b);
     return '';
   }).join('');
   const sources=(p.sources||[]).filter(s=>{try{return new URL(s.url).protocol==='https:'}catch{return false}});
@@ -479,9 +570,10 @@ function route(){
   if(!p){activeInsightSlug=null;if($('articleDialog').open)$('articleDialog').close();return}
   if($('articleDialog').open&&activeInsightSlug===id)return;
   const cover=coverFor(p);
-  const coverHTML='<div class="article-editorial-cover"><img class="editorial-cover-image" src="'+escapeHTML(cover.src)+'" alt="'+escapeHTML(cover.alt)+'" width="1440" height="960"></div>'+(cover.conceptMap?'<p class="article-cover-caption">Conceptual cover illustration; see the research figures below for the actual data.</p>':'');
+  const coverHTML=p.layout==='photo-journal'?'':'<div class="article-editorial-cover"><img class="editorial-cover-image" src="'+escapeHTML(cover.src)+'" alt="'+escapeHTML(cover.alt)+'" width="1440" height="960"></div>'+(cover.conceptMap?'<p class="article-cover-caption">Conceptual cover illustration; see the research figures below for the actual data.</p>':'');
   $('modalContent').innerHTML=meta(p)+'<h2 id="articleTitle">'+escapeHTML(p.title)+'</h2><div class="meta">'+escapeHTML(p.author||'Holden Jahn')+' · '+escapeHTML(p.readTime)+'</div>'+coverHTML+'<div class="article-body">'+renderFullArticle(p)+'</div>';
   initRedisSimulator();
+  if(p.layout==='photo-journal')initPhotoJournal();
   if(!$('articleDialog').open)$('articleDialog').showModal();
   $('articleDialog').scrollTop=0;
   trackInsightView(p);

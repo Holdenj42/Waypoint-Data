@@ -1,5 +1,187 @@
 [
   {
+    "title": "2026: A Year in Motion",
+    "excerpt": "A personal photo journal tracing a year of travel, Tableau and agentic analytics, team connection, and time outdoors.",
+    "tags": [
+      "geospatial-analytics",
+      "travel",
+      "year-in-review",
+      "tableau",
+      "agentic-analytics",
+      "photo-journal"
+    ],
+    "blocks": [
+      {
+        "type": "figure",
+        "src": "assets/insights/2026-a-year-in-motion-map.webp",
+        "alt": "2026 travel map of the western United States and Mexico, including all six journeys, estimated travel distances, flight connections, road trips and Airbnb stops.",
+        "caption": "Six journeys · approximately 11,800 inferred and recorded air miles combined · approximately 980 road miles for Big Bend. Flight distances are straight-line estimates; road distances are approximate.",
+        "fullSize": true
+      },
+      {
+        "type": "paragraph",
+        "text": "In 2026, I traveled to learn more about Tableau and agentic analytics, turn those ideas into a trusted semantic layer that stakeholders could talk to, and build stronger connections with my team. Outside of work, time on the road and the trails gave me a new perspective. Here are a few moments from the journey."
+      },
+      {
+        "type": "heading",
+        "text": "San Diego & Oceanside, CA"
+      },
+      {
+        "type": "photoGallery",
+        "date": "May 5–9",
+        "label": "Tableau Conference · Coastal Airbnb",
+        "photos": [
+          {
+            "src": "assets/insights/2026-a-year-in-motion-san-1.webp",
+            "alt": "Data Night Out at Tableau Conference",
+            "position": "50% 45%"
+          },
+          {
+            "src": "assets/insights/2026-a-year-in-motion-san-2.webp",
+            "alt": "Downtown San Diego outside the conference center",
+            "position": "50% 56%"
+          },
+          {
+            "src": "assets/insights/2026-a-year-in-motion-san-3.webp",
+            "alt": "California coastal view",
+            "position": "50% 68%"
+          },
+          {
+            "src": "assets/insights/2026-a-year-in-motion-san-4.webp",
+            "alt": "Tableau Conference presentation",
+            "position": "50% 62%"
+          }
+        ],
+        "route": "AUS ↔ SAN · 1,162 mi each way (inferred) · coastal drive ~38 mi"
+      },
+      {
+        "type": "paragraph",
+        "text": "At Tableau Conference I explored agentic analytics and how AI can move data beyond dashboards and into conversation. After three days of learning, I drove up the coast to Oceanside to unwind."
+      },
+      {
+        "type": "heading",
+        "text": "Cabo, Mexico"
+      },
+      {
+        "type": "photoGallery",
+        "date": "Jun 27 – Jul 1",
+        "label": "Company trip",
+        "photos": [
+          {
+            "src": "assets/insights/2026-a-year-in-motion-cabo-1.webp",
+            "alt": "With coworkers on the beach in Cabo",
+            "position": "50% 44%"
+          },
+          {
+            "src": "assets/insights/2026-a-year-in-motion-cabo-2.webp",
+            "alt": "The Cabo coastline at dusk",
+            "position": "50% 50%"
+          },
+          {
+            "src": "assets/insights/2026-a-year-in-motion-cabo-3.webp",
+            "alt": "Dinner during the Cabo trip",
+            "position": "50% 71%"
+          }
+        ],
+        "route": "AUS → SJD → PHX → AUS"
+      },
+      {
+        "type": "paragraph",
+        "text": "Our company trip brought us together for team brainstorming, the World Cup and time by the ocean. The trip reminded me that better ideas come from understanding the people behind the work."
+      },
+      {
+        "type": "heading",
+        "text": "Big Bend National Park, TX"
+      },
+      {
+        "type": "photoGallery",
+        "date": "Aug 26–28",
+        "label": "Road trip · Hiking",
+        "photos": [
+          {
+            "src": "assets/insights/2026-a-year-in-motion-bigbend-1.webp",
+            "alt": "Arriving at Big Bend National Park",
+            "position": "50% 63%"
+          },
+          {
+            "src": "assets/insights/2026-a-year-in-motion-bigbend-2.webp",
+            "alt": "Hiking through the Chisos Mountains",
+            "position": "50% 58%"
+          },
+          {
+            "src": "assets/insights/2026-a-year-in-motion-bigbend-3.webp",
+            "alt": "Cabins beneath the West Texas mountains",
+            "position": "50% 68%"
+          },
+          {
+            "src": "assets/insights/2026-a-year-in-motion-bigbend-4.webp",
+            "alt": "A river winding beneath canyon walls",
+            "position": "50% 61%"
+          }
+        ],
+        "route": "Austin ↔ Big Bend · ~980 mi round trip"
+      },
+      {
+        "type": "paragraph",
+        "text": "I headed west to hike Lost Mine Trail and Emory Peak. The changing terrain and views were a reminder that distance alone never tells the whole story."
+      },
+      {
+        "type": "heading",
+        "text": "Bend, Oregon"
+      },
+      {
+        "type": "photoGallery",
+        "date": "Sep 13–16",
+        "label": "Remote work · Hiking",
+        "photos": [
+          {
+            "src": "assets/insights/2026-a-year-in-motion-bend-1.webp",
+            "alt": "An evening with coworkers in Bend",
+            "position": "50% 72%"
+          },
+          {
+            "src": "assets/insights/2026-a-year-in-motion-bend-2.webp",
+            "alt": "Waterfall framed by the central Oregon forest",
+            "position": "50% 70%"
+          },
+          {
+            "src": "assets/insights/2026-a-year-in-motion-bend-3.webp",
+            "alt": "Pine-lined road at sunset",
+            "position": "50% 60%"
+          },
+          {
+            "src": "assets/insights/2026-a-year-in-motion-bend-4.webp",
+            "alt": "Cascades along a forest hike",
+            "position": "50% 75%"
+          },
+          {
+            "src": "assets/insights/2026-a-year-in-motion-bend-5.webp",
+            "alt": "A visit to Bend’s Blockbuster",
+            "position": "50% 65%"
+          }
+        ],
+        "route": "AUS → SEA → RDM → SEA → AUS"
+      },
+      {
+        "type": "paragraph",
+        "text": "I worked remotely, explored Oregon’s forests and waterfalls, and spent time with coworkers outside our usual routines. The trip was a great way to close out a year of learning and travel."
+      }
+    ],
+    "sources": [],
+    "author": "Holden Jahn",
+    "date": "December 21, 2026",
+    "type": "insight",
+    "content": "In 2026, I traveled to learn more about Tableau and agentic analytics, turn those ideas into a trusted semantic layer that stakeholders could talk to, and build stronger connections with my team. Outside of work, time on the road and the trails gave me a new perspective. Here are a few moments from the journey.\n\nSan Diego & Oceanside, CA\n\nAt Tableau Conference I explored agentic analytics and how AI can move data beyond dashboards and into conversation. After three days of learning, I drove up the coast to Oceanside to unwind.\n\nCabo, Mexico\n\nOur company trip brought us together for team brainstorming, the World Cup and time by the ocean. The trip reminded me that better ideas come from understanding the people behind the work.\n\nBig Bend National Park, TX\n\nI headed west to hike Lost Mine Trail and Emory Peak. The changing terrain and views were a reminder that distance alone never tells the whole story.\n\nBend, Oregon\n\nI worked remotely, explored Oregon’s forests and waterfalls, and spent time with coworkers outside our usual routines. The trip was a great way to close out a year of learning and travel.",
+    "readTime": "2 min read",
+    "series": "Beyond the Dashboard",
+    "layout": "photo-journal",
+    "cover": {
+      "src": "assets/insights/covers/2026-a-year-in-motion.webp",
+      "alt": "Conceptual sculptural field journal atlas with green mountains, coastline, desert relief and an orange journey route.",
+      "conceptualMap": true
+    }
+  },
+  {
     "title": "The Data We Don't Need to Fetch Twice",
     "excerpt": "What learning about Redis taught me about the next challenge for AI: making enterprise data available, fast, and worth reusing.",
     "tags": [
