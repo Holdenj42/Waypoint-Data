@@ -118,8 +118,8 @@
     ],
     "series": "Beyond the Dashboard",
     "cover": {
-      "src": "assets/insights/covers/where-could-claude-agents-save-me-the-most-time.webp",
-      "alt": "Synthetic preparation and review time breakdown"
+      "src": "assets/insights/covers/where-could-claude-agents-save-me-the-most-time-orchestration.webp",
+      "alt": "An orange sphere feeds three parallel green paths that converge on a single stack of report cards."
     }
   },
   {
