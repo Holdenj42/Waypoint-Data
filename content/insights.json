@@ -1,5 +1,128 @@
 [
   {
+    "title": "Where Could Claude Agents Save Me the Most Time?",
+    "excerpt": "I’d start with the hour before a product meeting. Three questions can run in parallel, but the time I spend checking the answers changes the math.",
+    "content": "If I could hand Claude an hour of my work tomorrow morning, I’d give it the hour before a product meeting.\n\nThat’s when I’d like to have three conversations at once. I want to ask an analyst how many people used a new feature, an engineer who actually got access to it, and someone on the customer team what people said when they tried it.\n\nI’ve connected Claude to tools I use as a data analyst, including Tableau, GitHub, Confluence, Gmail and meeting notes. Lately I’ve been thinking about which parts of a project I’d feel comfortable handing off at the same time.\n\nStart with the decision on the calendar\n\nHere’s how I’d try it on a fictional launch. A team has introduced a new reporting feature. Adoption looks low. On Friday we need to decide whether to open it up to more customers.\n\nI’d start with the definition in Confluence. Suppose adoption means an eligible account saved its first report within seven days of getting access. An account that got access yesterday hasn’t had the same chance as one that got it two weeks ago.\n\nBefore anyone starts searching, I’d give Claude the feature name, the reporting cutoff and the group of accounts that had a full week to try it. If I can’t identify that group yet, finding the access records becomes the first job.\n\nGive each agent a question\n\nAnthropic’s Managed Agents documentation describes a lead agent that can delegate work to specialists. For this meeting, I’d give each specialist a different piece of the agenda.\n\nI’d start with Tableau through MCP, the connection that lets Claude use Tableau tools. Ask for the count of eligible accounts and how many saved a report. Then check that the dashboard uses the same definition we agreed on.\n\nAt the same time, a second agent could check GitHub and Jira for changes to the rollout. A merged code change tells me what went into the codebase. I’d still want a release record or access log before concluding a customer could use it.\n\nA third could look through approved meeting notes and Gmail threads for descriptions of where people got stuck. I’d ask for a dated example, with a link, and leave estimates of how common the problem is to the usage data.\n\nI’d have each agent return one finding, its source and one thing it couldn’t establish. Claude’s job is to put disagreements at the top of the brief. If the dashboard counts everyone on a paid plan and the rollout reached only a subset, I’d spend Friday fixing the comparison before debating the design.\n\nWhat would it take to work ten times faster?\n\nAnthropic reports cutting research time by up to 90% on complex queries by running both agents and tool calls in parallel. That’s the result that made me curious. I wanted to see what would happen if I included my own time at the end.\n\nTake three independent tasks of 20 minutes each and a 12-minute review. That’s 72 minutes. Start all three together and, assuming no coordination delays, I’m done in 32. Even if Claude somehow turns the entire hour of preparation into six minutes, I still need 18 minutes. That’s four times as fast overall.\n\nI’d try this on a past launch with a known outcome. Give one assistant and then a team of agents the same materials available at the time. Track elapsed time, my editing time, cost and whether each brief catches the eligibility problem. If one assistant does just as well for less, I’d stick with it.\n\nThe part I’d love to get back is the stretch of time between finding a surprising number and finally sitting down with the person who can explain it. I’d happily spend that time talking to a customer.",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "If I could hand Claude an hour of my work tomorrow morning, I’d give it the hour before a product meeting."
+      },
+      {
+        "type": "paragraph",
+        "text": "That’s when I’d like to have three conversations at once. I want to ask an analyst how many people used a new feature, an engineer who actually got access to it, and someone on the customer team what people said when they tried it."
+      },
+      {
+        "type": "paragraph",
+        "text": "I’ve connected Claude to tools I use as a data analyst, including Tableau, GitHub, Confluence, Gmail and meeting notes. Lately I’ve been thinking about which parts of a project I’d feel comfortable handing off at the same time."
+      },
+      {
+        "type": "heading",
+        "text": "Start with the decision on the calendar"
+      },
+      {
+        "type": "paragraph",
+        "text": "Here’s how I’d try it on a fictional launch. A team has introduced a new reporting feature. Adoption looks low. On Friday we need to decide whether to open it up to more customers."
+      },
+      {
+        "type": "paragraph",
+        "text": "I’d start with the definition in Confluence. Suppose adoption means an eligible account saved its first report within seven days of getting access. An account that got access yesterday hasn’t had the same chance as one that got it two weeks ago."
+      },
+      {
+        "type": "paragraph",
+        "text": "Before anyone starts searching, I’d give Claude the feature name, the reporting cutoff and the group of accounts that had a full week to try it. If I can’t identify that group yet, finding the access records becomes the first job."
+      },
+      {
+        "type": "heading",
+        "text": "Give each agent a question"
+      },
+      {
+        "type": "paragraph",
+        "text": "Anthropic’s Managed Agents documentation describes a lead agent that can delegate work to specialists. For this meeting, I’d give each specialist a different piece of the agenda."
+      },
+      {
+        "type": "paragraph",
+        "text": "I’d start with Tableau through MCP, the connection that lets Claude use Tableau tools. Ask for the count of eligible accounts and how many saved a report. Then check that the dashboard uses the same definition we agreed on."
+      },
+      {
+        "type": "paragraph",
+        "text": "At the same time, a second agent could check GitHub and Jira for changes to the rollout. A merged code change tells me what went into the codebase. I’d still want a release record or access log before concluding a customer could use it."
+      },
+      {
+        "type": "paragraph",
+        "text": "A third could look through approved meeting notes and Gmail threads for descriptions of where people got stuck. I’d ask for a dated example, with a link, and leave estimates of how common the problem is to the usage data."
+      },
+      {
+        "type": "figure",
+        "src": "assets/insights/where-could-claude-agents-save-me-the-most-time-workflow.svg",
+        "alt": "Claude assigns usage, release and feedback checks, reconciles the findings against the agreed definition and returns the decision to the analyst.",
+        "caption": "Proposed launch review using fictional data. The three checks can overlap once the team agrees who had access. The analyst owns the rollout decision."
+      },
+      {
+        "type": "paragraph",
+        "text": "I’d have each agent return one finding, its source and one thing it couldn’t establish. Claude’s job is to put disagreements at the top of the brief. If the dashboard counts everyone on a paid plan and the rollout reached only a subset, I’d spend Friday fixing the comparison before debating the design."
+      },
+      {
+        "type": "heading",
+        "text": "What would it take to work ten times faster?"
+      },
+      {
+        "type": "paragraph",
+        "text": "Anthropic reports cutting research time by up to 90% on complex queries by running both agents and tool calls in parallel. That’s the result that made me curious. I wanted to see what would happen if I included my own time at the end."
+      },
+      {
+        "type": "paragraph",
+        "text": "Take three independent tasks of 20 minutes each and a 12-minute review. That’s 72 minutes. Start all three together and, assuming no coordination delays, I’m done in 32. Even if Claude somehow turns the entire hour of preparation into six minutes, I still need 18 minutes. That’s four times as fast overall."
+      },
+      {
+        "type": "figure",
+        "src": "assets/insights/where-could-claude-agents-save-me-the-most-time-time.svg",
+        "alt": "Three stacked bars show preparation plus review in minutes. 60 plus 12 equals 72, 20 plus 12 equals 32, and 6 plus 12 equals 18.",
+        "caption": "Synthetic times verified in Python. Parallel work cuts 72 minutes to 32. Even a tenfold preparation speedup leaves 18 minutes with review. No live agent timing is implied."
+      },
+      {
+        "type": "paragraph",
+        "text": "I’d try this on a past launch with a known outcome. Give one assistant and then a team of agents the same materials available at the time. Track elapsed time, my editing time, cost and whether each brief catches the eligibility problem. If one assistant does just as well for less, I’d stick with it."
+      },
+      {
+        "type": "paragraph",
+        "text": "The part I’d love to get back is the stretch of time between finding a surprising number and finally sitting down with the person who can explain it. I’d happily spend that time talking to a customer."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Anthropic · Multiagent orchestration",
+        "url": "https://platform.claude.com/docs/en/managed-agents/multiagent-orchestration"
+      },
+      {
+        "title": "Anthropic · How we built our multi-agent research system",
+        "url": "https://www.anthropic.com/engineering/multi-agent-research-system"
+      },
+      {
+        "title": "Kim et al. · Towards a Science of Scaling Agent Systems",
+        "url": "https://arxiv.org/abs/2512.08296"
+      },
+      {
+        "title": "Tableau · Tableau MCP",
+        "url": "https://github.com/tableau/tableau-mcp"
+      }
+    ],
+    "date": "December 22, 2026",
+    "readTime": "3 min read",
+    "author": "Holden Jahn",
+    "type": "insight",
+    "tags": [
+      "AI evaluation",
+      "Claude",
+      "Analytics engineering"
+    ],
+    "series": "Beyond the Dashboard",
+    "cover": {
+      "src": "assets/insights/covers/where-could-claude-agents-save-me-the-most-time.webp",
+      "alt": "Synthetic preparation and review time breakdown"
+    }
+  },
+  {
     "title": "2026: A Year in Motion",
     "excerpt": "A personal photo journal tracing a year of travel, Tableau and agentic analytics, team connection, and time outdoors.",
     "tags": [
