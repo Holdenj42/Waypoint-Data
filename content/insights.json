@@ -1,5 +1,163 @@
 [
   {
+    "title": "Inside the Payment Stack: From Checkout to Reconciliation",
+    "excerpt": "Two payment attempts, one $100 backpack and a $135 bank deposit. Which records would you need to explain all three?",
+    "content": "If I handed you a bank statement showing a $135 deposit and asked whether we’d been paid for a $100 backpack, where would you start?\n\nI’d start with the order. I want to be able to follow it all the way to the bank, then work backwards from the deposit and find the same order. That second trip is where I’d learn whether our payment system keeps enough detail.\n\nThe round trip at checkout\n\nImagine a small outdoor shop using Adyen. A shopper enters a card at checkout. The gateway securely accepts the card details. The processor sends the authorization request on behalf of the merchant’s acquiring bank through the card network to the bank that issued the card. Adyen can handle the gateway, processing and acquiring roles in one integration.\n\nThe issuer approves or declines. An approval typically reserves funds. When the shop captures the payment, it asks to collect them. During clearing, the parties exchange the final transaction details. The banks settle their obligations, and the provider pays the shop according to its payout schedule.\n\nThe checkout options keep changing. Global Payments estimates that wallets accounted for 56% of online spending worldwide in 2025. Apple Pay can still use a card underneath. With buy now, pay later through Klarna on Stripe, the shopper’s installments can continue after the merchant gets paid. I’d keep the checkout choice, funding method and merchant payout in separate fields.\n\nWhat I’d own in-house\n\nBefore building a processor, I’d ask which decision we want to control. If it’s choosing where to send a payment, we can build a routing service and keep an acquiring partner. Taking on processing itself adds work like translating network messages, maintaining connections and handling clearing files.\n\nI’d start with a payment service that creates a record before calling a provider. Give the order a permanent ID. Give each attempt its own ID, store the chosen provider, then attach its payment reference when it arrives. In this synthetic example, the first card is declined. The shopper tries another card and it works.\n\nA timeout is trickier. The issuer may have approved the charge even though our server never got the reply. I’d leave that attempt pending. With Adyen, retrying the same operation using the same idempotency key at the same regional endpoint lets the provider recognize a repeat. Another processor won’t know about that key.\n\nI’d keep verified webhook messages in an event history and make sure replaying a message can’t post the same capture twice. For the ledger, I’d borrow a practice Uber describes in its payments platform. Every credit gets an equal debit. That gives me a check on the books. I still need independent evidence that the money arrived.\n\nHow I’d tie it out\n\nI’d pull Adyen’s Settlement details report for one closed batch. Start with a CSV from the Customer Area. Once the checks work, a REPORT_AVAILABLE notification can trigger the download.\n\nOur $100 backpack contributes $97 after fees. A second sale adds $58. The batch also includes a $20 refund from an older order. That’s the entry I’d miss if I only pulled today’s sales.\n\nFirst, I’d compare internal captures and refunds with Adyen’s gross amounts in the original currency. Match the payment reference, entry type and modification reference where available. Flag missing records on either side, duplicates and amount differences.\n\nNext, group by merchant account, batch and settlement currency. Add net credits and subtract net debits, setting the MerchantPayout row aside. The $5 in fees is already included. Match the $135 payout debit to the bank credit using the payout reference.\n\nHere’s the test I’d run before trusting the report. Swap the $100 and $60 sales in our system. The bank still ties out to the penny. Both orders are wrong.\n\nIf the customer returns the backpack tomorrow, I’d like the person issuing the refund to be just as confident about that $100 as finance is about the $135.",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "If I handed you a bank statement showing a $135 deposit and asked whether we’d been paid for a $100 backpack, where would you start?"
+      },
+      {
+        "type": "paragraph",
+        "text": "I’d start with the order. I want to be able to follow it all the way to the bank, then work backwards from the deposit and find the same order. That second trip is where I’d learn whether our payment system keeps enough detail."
+      },
+      {
+        "type": "heading",
+        "text": "The round trip at checkout"
+      },
+      {
+        "type": "paragraph",
+        "text": "Imagine a small outdoor shop using Adyen. A shopper enters a card at checkout. The gateway securely accepts the card details. The processor sends the authorization request on behalf of the merchant’s acquiring bank through the card network to the bank that issued the card. Adyen can handle the gateway, processing and acquiring roles in one integration."
+      },
+      {
+        "type": "paragraph",
+        "text": "The issuer approves or declines. An approval typically reserves funds. When the shop captures the payment, it asks to collect them. During clearing, the parties exchange the final transaction details. The banks settle their obligations, and the provider pays the shop according to its payout schedule."
+      },
+      {
+        "type": "figure",
+        "src": "assets/insights/inside-the-payment-stack-from-checkout-to-reconciliation-flow.svg",
+        "alt": "A card request moves from checkout through the processor and network to the issuer. The decision returns. Capture, clearing, settlement and payout follow approval.",
+        "caption": "Green arrows trace the request and the later collection steps. Orange carries the issuer’s answer. Simplified from Adyen and OCC documentation, with a synthetic $100 purchase."
+      },
+      {
+        "type": "paragraph",
+        "text": "The checkout options keep changing. Global Payments estimates that wallets accounted for 56% of online spending worldwide in 2025. Apple Pay can still use a card underneath. With buy now, pay later through Klarna on Stripe, the shopper’s installments can continue after the merchant gets paid. I’d keep the checkout choice, funding method and merchant payout in separate fields."
+      },
+      {
+        "type": "heading",
+        "text": "What I’d own in-house"
+      },
+      {
+        "type": "paragraph",
+        "text": "Before building a processor, I’d ask which decision we want to control. If it’s choosing where to send a payment, we can build a routing service and keep an acquiring partner. Taking on processing itself adds work like translating network messages, maintaining connections and handling clearing files."
+      },
+      {
+        "type": "paragraph",
+        "text": "I’d start with a payment service that creates a record before calling a provider. Give the order a permanent ID. Give each attempt its own ID, store the chosen provider, then attach its payment reference when it arrives. In this synthetic example, the first card is declined. The shopper tries another card and it works."
+      },
+      {
+        "type": "figure",
+        "src": "assets/insights/inside-the-payment-stack-from-checkout-to-reconciliation-records.svg",
+        "alt": "Order A has a declined attempt P0 and successful attempt P1. Capture M1 contributes $97 net to batch 42, referenced as TX42XT.",
+        "caption": "Proposed in-house records. Only the successful attempt leads to a capture here. Synthetic IDs and amounts."
+      },
+      {
+        "type": "paragraph",
+        "text": "A timeout is trickier. The issuer may have approved the charge even though our server never got the reply. I’d leave that attempt pending. With Adyen, retrying the same operation using the same idempotency key at the same regional endpoint lets the provider recognize a repeat. Another processor won’t know about that key."
+      },
+      {
+        "type": "paragraph",
+        "text": "I’d keep verified webhook messages in an event history and make sure replaying a message can’t post the same capture twice. For the ledger, I’d borrow a practice Uber describes in its payments platform. Every credit gets an equal debit. That gives me a check on the books. I still need independent evidence that the money arrived."
+      },
+      {
+        "type": "heading",
+        "text": "How I’d tie it out"
+      },
+      {
+        "type": "paragraph",
+        "text": "I’d pull Adyen’s Settlement details report for one closed batch. Start with a CSV from the Customer Area. Once the checks work, a REPORT_AVAILABLE notification can trigger the download."
+      },
+      {
+        "type": "paragraph",
+        "text": "Our $100 backpack contributes $97 after fees. A second sale adds $58. The batch also includes a $20 refund from an older order. That’s the entry I’d miss if I only pulled today’s sales."
+      },
+      {
+        "type": "figure",
+        "src": "assets/insights/inside-the-payment-stack-from-checkout-to-reconciliation-batch.svg",
+        "alt": "Two sales contribute $97 and $58 net. A $20 refund leaves a $135 deposit.",
+        "caption": "Worked synthetic USD batch using Adyen’s report structure. The original $100 order contributes $97. Fees are illustrative."
+      },
+      {
+        "type": "paragraph",
+        "text": "First, I’d compare internal captures and refunds with Adyen’s gross amounts in the original currency. Match the payment reference, entry type and modification reference where available. Flag missing records on either side, duplicates and amount differences."
+      },
+      {
+        "type": "paragraph",
+        "text": "Next, group by merchant account, batch and settlement currency. Add net credits and subtract net debits, setting the MerchantPayout row aside. The $5 in fees is already included. Match the $135 payout debit to the bank credit using the payout reference."
+      },
+      {
+        "type": "paragraph",
+        "text": "Here’s the test I’d run before trusting the report. Swap the $100 and $60 sales in our system. The bank still ties out to the penny. Both orders are wrong."
+      },
+      {
+        "type": "paragraph",
+        "text": "If the customer returns the backpack tomorrow, I’d like the person issuing the refund to be just as confident about that $100 as finance is about the $135."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Adyen · Gateway, processor and acquirer",
+        "url": "https://www.adyen.com/knowledge-hub/payment-gateway"
+      },
+      {
+        "title": "OCC · Merchant Processing, pp. 7–9",
+        "url": "https://occ.gov/publications-and-resources/publications/comptrollers-handbook/files/merchant-processing/pub-ch-merchant-processing.pdf"
+      },
+      {
+        "title": "Adyen · Payments lifecycle",
+        "url": "https://docs.adyen.com/account/payments-lifecycle/"
+      },
+      {
+        "title": "Global Payments · Global Payments Report 2026",
+        "url": "https://www.globalpayments.com/insights/gpr"
+      },
+      {
+        "title": "Apple · Apple Pay Programming Guide",
+        "url": "https://developer.apple.com/library/archive/ApplePay_Guide/"
+      },
+      {
+        "title": "Stripe · Klarna payments",
+        "url": "https://docs.stripe.com/payments/klarna"
+      },
+      {
+        "title": "Uber Engineering · Zero-Sum by Design",
+        "url": "https://www.uber.com/gb/en/blog/ubers-payments-platform/"
+      },
+      {
+        "title": "Adyen · API idempotency",
+        "url": "https://docs.adyen.com/development-resources/api-idempotency"
+      },
+      {
+        "title": "Adyen · Webhook structure and types",
+        "url": "https://docs.adyen.com/development-resources/webhooks/webhook-types"
+      },
+      {
+        "title": "Adyen · Settlement details report",
+        "url": "https://docs.adyen.com/reporting/settlement-reconciliation/transaction-level/settlement-details-report"
+      },
+      {
+        "title": "Adyen · Get reports automatically",
+        "url": "https://docs.adyen.com/reporting/automatically-get-reports/"
+      }
+    ],
+    "date": "December 24, 2026",
+    "readTime": "3 min read",
+    "author": "Holden Jahn",
+    "type": "insight",
+    "tags": [
+      "Payments",
+      "Adyen",
+      "Reconciliation",
+      "Analytics Engineering"
+    ],
+    "series": "Beyond the Dashboard",
+    "cover": {
+      "src": "assets/insights/covers/inside-the-payment-stack-from-checkout-to-reconciliation.webp",
+      "alt": "A green payment card floats above three orange paths that converge on a receipt marked with a check."
+    }
+  },
+  {
     "title": "Where Could Claude Agents Save Me the Most Time?",
     "excerpt": "I’d start with the hour before a product meeting. Three questions can run in parallel, but the time I spend checking the answers changes the math.",
     "content": "If I could hand Claude an hour of my work tomorrow morning, I’d give it the hour before a product meeting.\n\nThat’s when I’d like to have three conversations at once. I want to ask an analyst how many people used a new feature, an engineer who actually got access to it, and someone on the customer team what people said when they tried it.\n\nI’ve connected Claude to tools I use as a data analyst, including Tableau, GitHub, Confluence, Gmail and meeting notes. Lately I’ve been thinking about which parts of a project I’d feel comfortable handing off at the same time.\n\nStart with the decision on the calendar\n\nHere’s how I’d try it on a fictional launch. A team has introduced a new reporting feature. Adoption looks low. On Friday we need to decide whether to open it up to more customers.\n\nI’d start with the definition in Confluence. Suppose adoption means an eligible account saved its first report within seven days of getting access. An account that got access yesterday hasn’t had the same chance as one that got it two weeks ago.\n\nBefore anyone starts searching, I’d give Claude the feature name, the reporting cutoff and the group of accounts that had a full week to try it. If I can’t identify that group yet, finding the access records becomes the first job.\n\nGive each agent a question\n\nAnthropic’s Managed Agents documentation describes a lead agent that can delegate work to specialists. For this meeting, I’d give each specialist a different piece of the agenda.\n\nI’d start with Tableau through MCP, the connection that lets Claude use Tableau tools. Ask for the count of eligible accounts and how many saved a report. Then check that the dashboard uses the same definition we agreed on.\n\nAt the same time, a second agent could check GitHub and Jira for changes to the rollout. A merged code change tells me what went into the codebase. I’d still want a release record or access log before concluding a customer could use it.\n\nA third could look through approved meeting notes and Gmail threads for descriptions of where people got stuck. I’d ask for a dated example, with a link, and leave estimates of how common the problem is to the usage data.\n\nI’d have each agent return one finding, its source and one thing it couldn’t establish. Claude’s job is to put disagreements at the top of the brief. If the dashboard counts everyone on a paid plan and the rollout reached only a subset, I’d spend Friday fixing the comparison before debating the design.\n\nWhat would it take to work ten times faster?\n\nAnthropic reports cutting research time by up to 90% on complex queries by running both agents and tool calls in parallel. That’s the result that made me curious. I wanted to see what would happen if I included my own time at the end.\n\nTake three independent tasks of 20 minutes each and a 12-minute review. That’s 72 minutes. Start all three together and, assuming no coordination delays, I’m done in 32. Even if Claude somehow turns the entire hour of preparation into six minutes, I still need 18 minutes. That’s four times as fast overall.\n\nI’d try this on a past launch with a known outcome. Give one assistant and then a team of agents the same materials available at the time. Track elapsed time, my editing time, cost and whether each brief catches the eligibility problem. If one assistant does just as well for less, I’d stick with it.\n\nThe part I’d love to get back is the stretch of time between finding a surprising number and finally sitting down with the person who can explain it. I’d happily spend that time talking to a customer.",
