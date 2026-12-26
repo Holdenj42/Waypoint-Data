@@ -4,7 +4,7 @@ const q=s=>document.querySelector(s);
 const original=q('#query').placeholder;
 function cards(){
 
-document.querySelectorAll('#research .dataset').forEach((card,i)=>{
+document.querySelectorAll('#research .dataset:not(#dataset-track .dataset)').forEach((card,i)=>{
  const nums=card.querySelector('.numbers'),line=nums.querySelector('polyline');
  const vals=Array.from(line.points,p=>-p.y),lo=Math.min(...vals),hi=Math.max(...vals);
  const pts=vals.map((v,j)=>[5+290*j/(vals.length-1),87-75*(v-lo)/Math.max(hi-lo,0.00001)]);
