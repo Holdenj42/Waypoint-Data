@@ -390,9 +390,12 @@ body.labpage>:is(main,footer){display:none}
 @media(max-width:600px){.lab{padding:40px 0}.lab .dataset{padding:18px}.lab .lh{gap:11px}.lab .micro{font-size:10px}.lab .go,.lab button{padding:9px;font-size:12px}.lab .numbers{grid-template-columns:48% 52%}.lab .intro{margin:24px 0}.lab .intro p{font-size:16px}.lab .desk{margin-top:18px;padding-top:20px}.lab .ghost{height:110px}.lab .rail button{font-size:12px;padding:10px 8px}.lab .lh .go{margin-left:auto}}
 </style>
 <section class="lab" id="research"><div class="wrap"><div class="kicker">Waypoint research</div>
-<div class="lh"><h2>Interactive Datasets</h2><div id="labmode"><a class="source" href="#research/all" style="white-space:nowrap;font-size:14px;font-weight:600">See more →</a></div></div>
+<div class="lh"><h2 id="dataset-heading">Interactive Datasets</h2></div>
 <p>Pick a question, explore the numbers and see how the answer changes with time.</p>
-<div id="open-data" class="duo"></div>
+<div id="dataset-carousel" role="region" aria-roledescription="carousel" aria-labelledby="dataset-heading">
+<div id="open-data" class="dataset-viewport"><div id="dataset-track"></div></div>
+<div class="dataset-controls"><div id="dataset-dots" role="group" aria-label="Choose visible datasets"></div><button type="button" id="dataset-pause" aria-label="Pause automatic rotation" title="Pause automatic rotation"></button></div>
+</div>
 <div class="lh"><p id="labnote" style="font-size:14px"></p><a class="source" href="#data-sources">Browse data sources ↓</a></div>
 <details id="data-sources" class="notes"><summary>Data sources &amp; methods</summary>
 <p>Big Bend uses 564 monthly NPS records from 1979 through 2025. Open the dataset to download the CSV. Texas includes 269 months of U.S. Census Bureau business applications from July 2004 through November 2026. Data center growth uses Epoch AI site milestones, Census private construction spending and CBRE wholesale market inventory.</p>
@@ -885,7 +888,7 @@ function fieldWeather(){
 }
 function bend(){
  el('labdetail').innerHTML=`<div class="wrap b7">
- <div class="lh"><a href="#research/all" class="back">← Interactive Datasets</a>${dl}</div>
+ <div class="lh"><a href="#research" class="back">← Interactive Datasets</a>${dl}</div>
  <div class="bintro"><div class="kicker">Waypoint Research · National parks</div><h2>Big Bend visitation</h2>
  <p>In 2025, Big Bend recorded 6,646 more visits than in 2024. June through August alone added 13,761. Across the other nine months, visits fell by 7,115.</p></div>
  <div class="bstats">${[['2025 visits','568,104','+1.2% from 2024'],['Busiest month','106,911','March 2025 · 47-year high'],['Summer growth','+26.4%','Jun–Aug 2025 vs. 2024']].map(a=>'<div><div class="micro">'+a[0]+'</div><b>'+a[1]+'</b><small>'+a[2]+'</small></div>').join('')}</div>
@@ -990,12 +993,50 @@ window.addEventListener('resize',()=>{if(current===sets[0])paint()});
 const txRows=[["2004-07", 11691, 6903, 4690], ["2004-08", 12047, 7025, 4814], ["2004-09", 12021, 6907, 4839], ["2004-10", 14838, 8710, 5873], ["2004-11", 12593, 7282, 4676], ["2004-12", 13344, 7624, 4974], ["2005-01", 12752, 7467, 5030], ["2005-02", 15319, 8757, 5786], ["2005-03", 19033, 10488, 6699], ["2005-04", 14729, 7942, 4856], ["2005-05", 13554, 7637, 4693], ["2005-06", 15902, 8672, 5419], ["2005-07", 12180, 6596, 4134], ["2005-08", 13693, 7307, 4551], ["2005-09", 13164, 6960, 4304], ["2005-10", 13358, 7396, 4452], ["2005-11", 17122, 9381, 5859], ["2005-12", 13056, 7397, 4839], ["2006-01", 13931, 8154, 5598], ["2006-02", 16829, 9473, 6330], ["2006-03", 20541, 11318, 7303], ["2006-04", 16665, 8783, 5688], ["2006-05", 18925, 10740, 6747], ["2006-06", 13828, 7491, 4825], ["2006-07", 12988, 7365, 4852], ["2006-08", 17251, 9513, 6025], ["2006-09", 13260, 7379, 4637], ["2006-10", 12792, 7176, 4535], ["2006-11", 14864, 8522, 5480], ["2006-12", 13836, 8129, 5350], ["2007-01", 12111, 7240, 4970], ["2007-02", 16728, 9607, 6607], ["2007-03", 20302, 11377, 7330], ["2007-04", 15978, 8514, 5525], ["2007-05", 15320, 8801, 5676], ["2007-06", 17735, 9964, 6436], ["2007-07", 13536, 7660, 5013], ["2007-08", 17416, 9753, 6328], ["2007-09", 15971, 8806, 5529], ["2007-10", 14813, 6981, 3940], ["2007-11", 16179, 7666, 4341], ["2007-12", 14259, 7004, 4056], ["2008-01", 13528, 6835, 4179], ["2008-02", 21024, 10006, 5854], ["2008-03", 16953, 8013, 4641], ["2008-04", 16735, 7554, 4332], ["2008-05", 19880, 9590, 5326], ["2008-06", 14219, 6704, 3659], ["2008-07", 16766, 7960, 4522], ["2008-08", 14945, 6914, 3953], ["2008-09", 13035, 6011, 3465], ["2008-10", 17234, 7653, 4278], ["2008-11", 13022, 6179, 3402], ["2008-12", 13644, 6607, 3781], ["2009-01", 14208, 6995, 4156], ["2009-02", 15815, 7300, 4240], ["2009-03", 15904, 7423, 4196], ["2009-04", 19653, 8962, 4956], ["2009-05", 14849, 6913, 3869], ["2009-06", 13743, 6318, 3649], ["2009-07", 16860, 7964, 4473], ["2009-08", 13020, 5924, 3381], ["2009-09", 17836, 8202, 4468], ["2009-10", 13781, 6205, 3406], ["2009-11", 13713, 6182, 3383], ["2009-12", 14876, 6773, 3743], ["2010-01", 14824, 6899, 4049], ["2010-02", 17181, 7640, 4409], ["2010-03", 16673, 7474, 4154], ["2010-04", 20950, 9052, 4859], ["2010-05", 16233, 7343, 3903], ["2010-06", 14962, 6471, 3505], ["2010-07", 17538, 7793, 4143], ["2010-08", 14399, 6464, 3419], ["2010-09", 18264, 8187, 4260], ["2010-10", 14576, 6400, 3307], ["2010-11", 14840, 6518, 3325], ["2010-12", 15612, 7049, 3777], ["2011-01", 17140, 7950, 4303], ["2011-02", 18616, 8229, 4245], ["2011-03", 17702, 7849, 3999], ["2011-04", 22084, 9437, 4908], ["2011-05", 14482, 6753, 3756], ["2011-06", 15901, 7127, 3793], ["2011-07", 18696, 8442, 4392], ["2011-08", 15206, 6708, 3466], ["2011-09", 18909, 8443, 4310], ["2011-10", 14163, 6245, 3258], ["2011-11", 14681, 6308, 3203], ["2011-12", 17446, 7711, 4013], ["2012-01", 14328, 6435, 3531], ["2012-02", 18517, 8071, 4224], ["2012-03", 23176, 9913, 4981], ["2012-04", 18239, 7666, 3764], ["2012-05", 16579, 7218, 3684], ["2012-06", 19432, 8447, 4252], ["2012-07", 14219, 6257, 3212], ["2012-08", 18866, 8051, 4052], ["2012-09", 14140, 5929, 3011], ["2012-10", 14818, 6194, 3110], ["2012-11", 17116, 7210, 3602], ["2012-12", 17506, 7178, 3737], ["2013-01", 22350, 9518, 4969], ["2013-02", 18734, 7770, 3831], ["2013-03", 18649, 7866, 3912], ["2013-04", 17961, 7417, 3588], ["2013-05", 19780, 8613, 4407], ["2013-06", 16040, 7053, 3627], ["2013-07", 19388, 8289, 4179], ["2013-08", 16256, 6788, 3351], ["2013-09", 15040, 6385, 3089], ["2013-10", 19689, 8082, 3747], ["2013-11", 14551, 5986, 2856], ["2013-12", 13593, 5830, 2858], ["2014-01", 21125, 9028, 4523], ["2014-02", 20304, 8318, 3944], ["2014-03", 19946, 8117, 3852], ["2014-04", 19070, 7698, 3640], ["2014-05", 21877, 9061, 4238], ["2014-06", 17609, 7293, 3479], ["2014-07", 19842, 8220, 3998], ["2014-08", 17075, 6952, 3368], ["2014-09", 16555, 6842, 3225], ["2014-10", 20635, 8388, 3996], ["2014-11", 14799, 6016, 2890], ["2014-12", 15790, 6732, 3352], ["2015-01", 21490, 9175, 4617], ["2015-02", 20699, 8472, 3948], ["2015-03", 20133, 8180, 3719], ["2015-04", 25240, 10115, 4571], ["2015-05", 17879, 7233, 3393], ["2015-06", 18279, 7367, 3553], ["2015-07", 21889, 8661, 4124], ["2015-08", 17806, 7118, 3358], ["2015-09", 22299, 8859, 4100], ["2015-10", 17693, 7129, 3263], ["2015-11", 16374, 6560, 2960], ["2015-12", 17536, 7247, 3444], ["2016-01", 23198, 9465, 4611], ["2016-02", 23031, 8903, 4088], ["2016-03", 27653, 10678, 4911], ["2016-04", 21764, 8424, 3817], ["2016-05", 20654, 8056, 3586], ["2016-06", 22248, 8806, 4014], ["2016-07", 19906, 7765, 3655], ["2016-08", 24264, 9446, 4243], ["2016-09", 18958, 7298, 3385], ["2016-10", 18704, 7218, 3252], ["2016-11", 21591, 8295, 3736], ["2016-12", 16563, 6444, 3061], ["2017-01", 23780, 9507, 4558], ["2017-02", 24433, 9456, 4109], ["2017-03", 30502, 11326, 4967], ["2017-04", 23036, 8605, 3600], ["2017-05", 26507, 9920, 4322], ["2017-06", 21509, 8111, 3685], ["2017-07", 19704, 7246, 3191], ["2017-08", 25517, 9431, 4311], ["2017-09", 19972, 7391, 3258], ["2017-10", 20250, 7516, 3298], ["2017-11", 23736, 8682, 3915], ["2017-12", 16790, 6385, 3022], ["2018-01", 25635, 9747, 4539], ["2018-02", 26482, 9762, 4307], ["2018-03", 33321, 12108, 5329], ["2018-04", 24675, 9154, 3897], ["2018-05", 29418, 10989, 4844], ["2018-06", 23911, 8793, 4024], ["2018-07", 21249, 7632, 3425], ["2018-08", 28473, 10144, 4569], ["2018-09", 22539, 8081, 3622], ["2018-10", 21081, 7691, 3471], ["2018-11", 23728, 8514, 3755], ["2018-12", 18306, 6963, 3302], ["2019-01", 30564, 11307, 5184], ["2019-02", 27917, 10074, 4316], ["2019-03", 27301, 9479, 3975], ["2019-04", 25876, 9180, 3985], ["2019-05", 29710, 10636, 4653], ["2019-06", 23821, 8695, 3817], ["2019-07", 21687, 7814, 3391], ["2019-08", 28825, 10400, 4390], ["2019-09", 22340, 7972, 3451], ["2019-10", 27972, 9834, 3949], ["2019-11", 19555, 6818, 2677], ["2019-12", 19586, 6884, 2861], ["2020-01", 32252, 11414, 4803], ["2020-02", 28339, 9778, 3888], ["2020-03", 24049, 8349, 3253], ["2020-04", 25630, 8454, 3363], ["2020-05", 25027, 8381, 3475], ["2020-06", 30268, 9965, 4024], ["2020-07", 54008, 17369, 6711], ["2020-08", 38217, 12500, 4938], ["2020-09", 42160, 13627, 5414], ["2020-10", 30918, 10046, 4000], ["2020-11", 27722, 9279, 3801], ["2020-12", 28100, 9449, 4009], ["2021-01", 45845, 15324, 6480], ["2021-02", 38192, 12278, 4935], ["2021-03", 54022, 17478, 6953], ["2021-04", 46650, 14998, 5921], ["2021-05", 43568, 14215, 5549], ["2021-06", 48995, 16078, 6759], ["2021-07", 35486, 11650, 4857], ["2021-08", 35305, 11428, 4744], ["2021-09", 45037, 14540, 6085], ["2021-10", 35271, 11543, 4745], ["2021-11", 31610, 10289, 4178], ["2021-12", 35235, 11153, 4714], ["2022-01", 41962, 13222, 5653], ["2022-02", 39518, 12234, 4933], ["2022-03", 49286, 15276, 6109], ["2022-04", 47170, 14921, 5779], ["2022-05", 38562, 12536, 4925], ["2022-06", 41906, 13772, 5607], ["2022-07", 34148, 11186, 4414], ["2022-08", 44449, 14582, 5912], ["2022-09", 33328, 10955, 4411], ["2022-10", 33957, 11138, 4461], ["2022-11", 34791, 11154, 4434], ["2022-12", 27934, 9373, 3806], ["2023-01", 41374, 13294, 5074], ["2023-02", 41810, 13569, 5050], ["2023-03", 57611, 18826, 7317], ["2023-04", 41285, 13672, 5458], ["2023-05", 46731, 14679, 5241], ["2023-06", 40229, 12571, 4419], ["2023-07", 35226, 10738, 3707], ["2023-08", 46516, 14457, 5430], ["2023-09", 38851, 12634, 5140], ["2023-10", 39158, 13605, 6133], ["2023-11", 43125, 12761, 5318], ["2023-12", 29118, 9081, 3633], ["2024-01", 53799, 17053, 6656], ["2024-02", 43408, 13603, 4935], ["2024-03", 43922, 13413, 4807], ["2024-04", 43889, 12128, 4538], ["2024-05", 46470, 14484, 5703], ["2024-06", 36989, 11165, 4411], ["2024-07", 42673, 13002, 5097], ["2024-08", 36684, 11607, 4566], ["2024-09", 35755, 10844, 4095], ["2024-10", 46275, 13625, 5287], ["2024-11", 31908, 9467, 3544], ["2024-12", 29554, 9131, 3769], ["2025-01", 45068, 14382, 5756], ["2025-02", 40960, 12759, 4746], ["2025-03", 46983, 13150, 4875], ["2025-04", 53704, 16139, 5762], ["2025-05", 41200, 11982, 4368], ["2025-06", 40536, 11432, 4150], ["2025-07", 49170, 13726, 4928], ["2025-08", 40772, 11585, 4045], ["2025-09", 45938, 10856, 3395], ["2025-10", 57328, 13593, 4392], ["2025-11", 43071, 10060, 3260], ["2025-12", 41856, 9755, 3258], ["2026-01", 54305, 13944, 4602], ["2026-02", 46064, 13041, 3909], ["2026-03", 49570, 13694, 4038], ["2026-04", 58480, 16415, 4561], ["2026-05", 45898, 12656, 3568], ["2026-06", 44444, 12534, 3554], ["2026-07", 61366, 14476, 4068], ["2026-08", 43524, 11998, 3350], ["2026-09", 54188, 13952, 4047], ["2026-10", 35334, 9742, 2681], ["2026-11", 38665, 10444, 3079]];
 const txFile=['month,tx_business_applications,tx_high_propensity,tx_planned_wages',...txRows.map(r=>r.join(','))].join('\r\n')+'\r\n';
 const txLink='<a class="csv7" download="Waypoint_Texas_Applications_2004-07_2026-11.csv" href="'+URL.createObjectURL(new Blob([txFile],{type:'text/csv'}))+'"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v10m-4-4 4 4 4-4M3 13v4h14v-4"/></svg>Download CSV</a>';
+function initDatasetCarousel(html){
+ const root=el('dataset-carousel'),track=el('dataset-track'),dots=el('dataset-dots'),pause=el('dataset-pause'),viewport=el('open-data');
+ const tmp=document.createElement('template');tmp.innerHTML=html;
+ const cards=[...tmp.content.querySelectorAll('.dataset')],n=cards.length;
+ if(n<2){track.append(...cards);return}
+ const titles=cards.map(c=>c.querySelector('h3').textContent);
+ // Two clones at the end permit a seamless one-card wrap; unique SVG IDs avoid gradient collisions.
+ const slides=[...cards,...cards.slice(0,2).map((c,i)=>{
+   const clone=c.cloneNode(true);
+   clone.querySelectorAll('[id]').forEach(e=>{const id=e.id;e.id=id+'-carousel-'+i;clone.querySelectorAll('*').forEach(node=>{for(const attr of [...node.attributes])if(attr.value.includes('url(#'+id+')'))node.setAttribute(attr.name,attr.value.replaceAll('url(#'+id+')','url(#'+e.id+')'))})});
+   return clone
+ })];track.replaceChildren(...slides);
+ dots.innerHTML=titles.map((title,i)=>'<button type="button" aria-label="Show '+title+' and '+titles[(i+1)%n]+'" data-slide="'+i+'"></button>').join('');
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)');let pos=0,logical=0,manualPause=reduce.matches,hover=false,focus=false,visible=true,timer=null,wrapTimer=null,swipe=null,swipeUntil=0;
+ const pauseIcon='<svg aria-hidden="true" viewBox="0 0 16 16" fill="currentColor"><rect x="4" y="3" width="3" height="10" rx="1"/><rect x="9" y="3" width="3" height="10" rx="1"/></svg>';
+ const playIcon='<svg aria-hidden="true" viewBox="0 0 16 16" fill="currentColor"><path d="M5 3.5v9l8-4.5z"/></svg>';
+ function updatePause(){pause.innerHTML=manualPause?playIcon:pauseIcon;pause.setAttribute('aria-label',manualPause?'Play automatic rotation':'Pause automatic rotation');pause.title=pause.getAttribute('aria-label')}
+ function paint(animate=true){track.style.transition=animate&&!reduce.matches?'':'none';track.style.transform='translateX(calc(-'+(pos*50)+'% - var(--dataset-gap) * '+(pos/2)+'))';slides.forEach((c,i)=>{const shown=i===pos||i===pos+1;c.inert=!shown;c.setAttribute('aria-hidden',String(!shown));c.tabIndex=shown?0:-1});[...dots.children].forEach((b,i)=>b.setAttribute('aria-current',String(i===logical)))}
+ function normalize(){clearTimeout(wrapTimer);wrapTimer=null;if(pos===n){pos=0;paint(false)}}
+ function show(i){normalize();const next=(i+n)%n;pos=(logical===n-1&&next===0)?n:next;logical=next;paint(true);if(pos===n){if(reduce.matches)normalize();else wrapTimer=setTimeout(normalize,650)}}
+ track.addEventListener('transitionend',e=>{if(e.target===track&&e.propertyName==='transform'&&pos===n)normalize()});
+ function stopTimer(){clearInterval(timer);timer=null}
+ function restart(){stopTimer();if(!manualPause&&!hover&&!focus&&visible&&!document.hidden&&!document.body.classList.contains('labpage')&&!document.body.classList.contains('inlib'))timer=setInterval(()=>show(logical+1),5500)}
+ dots.addEventListener('click',e=>{const b=e.target.closest('[data-slide]');if(b){show(+b.dataset.slide);restart()}});
+ dots.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();let i=e.key==='Home'?0:e.key==='End'?n-1:(logical+(e.key==='ArrowRight'?1:-1)+n)%n;show(i);dots.children[i].focus();restart()});
+ pause.onclick=()=>{manualPause=!manualPause;updatePause();restart()};
+ root.addEventListener('mouseenter',()=>{hover=true;restart()});root.addEventListener('mouseleave',()=>{hover=false;restart()});
+ root.addEventListener('focusin',()=>{focus=true;restart()});root.addEventListener('focusout',e=>{if(!root.contains(e.relatedTarget)){focus=false;restart()}});
+ viewport.addEventListener('touchstart',e=>{swipe={x:e.changedTouches[0].clientX,y:e.changedTouches[0].clientY};stopTimer()},{passive:true});
+ viewport.addEventListener('touchend',e=>{if(swipe){const d=e.changedTouches[0].clientX-swipe.x,dy=e.changedTouches[0].clientY-swipe.y;if(Math.abs(d)>40&&Math.abs(d)>Math.abs(dy)*1.25){swipeUntil=Date.now()+500;show(logical+(d<0?1:-1))}}swipe=null;restart()},{passive:true});
+ viewport.addEventListener('touchcancel',()=>{swipe=null;restart()},{passive:true});
+ viewport.addEventListener('click',e=>{if(Date.now()<swipeUntil){e.preventDefault();e.stopPropagation()}},true);
+ if('IntersectionObserver' in window)new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;restart()},{threshold:.15}).observe(root);
+ document.addEventListener('visibilitychange',restart);window.addEventListener('hashchange',()=>setTimeout(restart,0));
+ reduce.addEventListener('change',()=>{manualPause=reduce.matches;updatePause();restart()});
+ paint(false);updatePause();restart();
+}
 function cards(){
  const a=txRows.slice(-24).map((r,i)=>sum(txRows.slice(234+i,246+i).map(t=>t[1])));
  const pts=a.map((v,i)=>(8+i*9.4)+','+(110-90*(v-450000)/150000)).join(' ');
  el('labnote').textContent='Download source records inside each dataset.';
- el('open-data').innerHTML=bendCard()+`<a class="dataset" href="#research/texas-business"><div class="lh"><span class="micro status">Census · Jul 2004–Nov 2026</span><span class="go">Explore data <b>↗</b></span></div><h3>Texas business applications</h3><p>Filings rose in Texas. Did more applicants plan to put someone on payroll?</p><div class="numbers"><div><div class="micro">Jan–Nov 2026</div><div class="num">531,838</div><div class="micro">Year over year</div><div class="delta">+5.4%</div></div>
+ const cardHTML=bendCard()+`<a class="dataset" href="#research/texas-business"><div class="lh"><span class="micro status">Census · Jul 2004–Nov 2026</span><span class="go">Explore data <b>↗</b></span></div><h3>Texas business applications</h3><p>Filings rose in Texas. Did more applicants plan to put someone on payroll?</p><div class="numbers"><div><div class="micro">Jan–Nov 2026</div><div class="num">531,838</div><div class="micro">Year over year</div><div class="delta">+5.4%</div></div>
  <svg viewBox="0 0 234 130" role="img" aria-label="Trailing 12-month filings, December 2024 to November 2026"><defs><linearGradient id="txfill" x2="0" y2="1"><stop stop-color="#85b89f" stop-opacity=".55"/><stop offset="1" stop-color="white"/></linearGradient></defs><polygon points="8,113 ${pts} 224.2,113" fill="url(#txfill)"/><polyline points="${pts}" stroke="#0e5c45" fill="none" stroke-width="2"/><circle cx="224.2" cy="${110-90*(a.at(-1)-450000)/150000}" r="3" fill="#ff6a00"/><text x="8" y="128" font-size="10" fill="#526a60">12-month total · Nov 2026</text></svg></div></a>`;
+ initDatasetCarousel(cardHTML+WaypointDataCenter.card());
 }
 const txNames=['All applications','High propensity','Planned wages','Planned wage share','Long-term trend'];
 const txDescs=['Business applications per month','Applications with characteristics Census associates with a higher likelihood of becoming employers','Applications listing a first wage date','Percentage of all applications listing a first wage date','Total applications over the 12 months ending in each displayed month'];
@@ -1006,7 +1047,7 @@ function detail(){
  if(current===sets[2]){WaypointDataCenter.render(el('labdetail'));return}
  if(current===sets[0]){tab=0;span=47;early=1980;late=2016;bend();return}
  ty=2026;tm=0;
- el('labdetail').innerHTML=`<div class="wrap b7"><div class="lh"><a href="#research/all" class="back">← Interactive Datasets</a>${txLink}</div>
+ el('labdetail').innerHTML=`<div class="wrap b7"><div class="lh"><a href="#research" class="back">← Interactive Datasets</a>${txLink}</div>
  <div class="bintro"><div class="kicker">Waypoint Research · Business activity</div><h2>Texas business applications</h2>
  <p>Texas recorded 27,108 more business applications in the first eleven months of 2026 than a year earlier. Yet 8,220 fewer applications listed a date for paying the first wages.</p></div>
  <div class="bstats">${[['All applications','531,838','+5.4%'],['High propensity','142,896','+2.3%'],['With planned wages','41,457','−16.5%']].map(a=>'<div><div class="micro">'+a[0]+'</div><b>'+a[1]+'</b><small>'+a[2]+' · Jan–Nov 2026 vs. 2025</small></div>').join('')}</div>
@@ -1070,14 +1111,9 @@ function draw(){
 }
 
 function labRoute(){
- const all=location.hash==='#research/all';
+ if(location.hash==='#research/all')history.replaceState(null,'','#research');
  current=sets.find(d=>location.hash==='#research/'+d.slug);
- document.body.classList.toggle('labpage',!!current||all);el('labdetail').hidden=!current&&!all;
- if(all){
-   el('labdetail').onclick=null;el('labdetail').onchange=null;el('labdetail').onkeydown=null;
-   el('labdetail').innerHTML='<div class="wrap b7"><div class="lh"><a href="#research" class="back">← Back to Waypoint Data</a></div><div class="bintro"><h2>Interactive Datasets</h2><p>Explore the full collection of Waypoint research datasets.</p></div><div class="duo">'+el('open-data').innerHTML+WaypointDataCenter.card()+'</div></div>';
-   document.title='Waypoint Data · Interactive Datasets';scrollTo({top:0,behavior:'instant'});return;
- }
+ document.body.classList.toggle('labpage',!!current);el('labdetail').hidden=!current;
 
  if(current){metric=0;range=24;detail();document.title='Waypoint Data · '+current.name;scrollTo({top:0,behavior:'instant'})}
  else if(location.hash==='#data-sources'){el('data-sources').open=true;el('data-sources').scrollIntoView()}
@@ -1087,6 +1123,43 @@ cards();window.addEventListener('resize',draw);window.addEventListener('hashchan
 })();
 </script>
 <link rel="stylesheet" href="styles/mobile.css" media="(max-width: 760px)">
+<style>
+#dataset-carousel{--dataset-gap:22px;margin-top:24px}
+#research #open-data{width:100%;overflow:hidden;position:relative;padding:4px 0;margin:0}
+#dataset-track{display:flex;align-items:stretch;gap:var(--dataset-gap);width:100%;will-change:transform;transition:transform .55s cubic-bezier(.2,.65,.25,1)}
+#research #dataset-track>.dataset{flex:0 0 calc((100% - var(--dataset-gap))/2);min-width:0;box-sizing:border-box;display:flex;flex-direction:column}
+#research #dataset-track>.dataset:hover{transform:none}
+#research #dataset-track>.dataset:focus-visible{outline:2px solid #0e5c45;outline-offset:-3px}
+#research #dataset-track .numbers{margin-top:auto;padding-top:14px}
+#research #dataset-track .dataset p{min-height:42px}
+.dataset-controls{display:flex;align-items:center;justify-content:center;gap:8px;margin:7px 0 2px;min-height:35px}
+#dataset-dots{display:flex;align-items:center;gap:2px}
+#research #dataset-dots button{display:grid;place-items:center;border:0;background:none;padding:0;width:27px;height:28px;border-radius:50%}
+#dataset-dots button::before{content:"";width:8px;height:8px;background:#c4d2c9;border-radius:100px;transition:width .25s,background .25s}
+#dataset-dots button[aria-current=true]::before{background:#0e5c45;width:17px}
+#research #dataset-pause{display:grid;place-items:center;border:0;background:none;padding:0;width:28px;height:28px;color:#5a7567;border-radius:50%}
+#dataset-pause svg{width:13px;height:13px}
+#research #dataset-pause:hover,#research #dataset-dots button:hover{background:#eef5ef}
+#dataset-carousel button:focus-visible{outline:2px solid #0e5c45;outline-offset:2px}
+@media(max-width:760px){
+ #dataset-carousel{--dataset-gap:12px;margin-top:17px}
+ #research #dataset-track>.dataset{padding:14px 12px 12px;border-radius:12px;display:flex;flex-direction:column}
+ #research #dataset-track .lh{gap:6px;display:block}
+ #research #dataset-track .status{font-size:9px;line-height:1.3;letter-spacing:.035em;gap:4px;min-height:22px}
+ #research #dataset-track .status::before{width:5px;height:5px;flex:none}
+ #research #dataset-track h3{font-size:clamp(15px,4.2vw,21px);line-height:1.2;margin:8px 0;letter-spacing:-.035em}
+ #research #dataset-track .go{position:static;display:none}
+ #research #dataset-track .dataset>p{font-size:11px;line-height:1.4;min-height:0;margin:0 0 9px}
+ #research #dataset-track .numbers{display:flex;flex-direction:column;align-items:stretch;gap:4px;padding-top:6px;margin-top:auto}
+ #research #dataset-track .numbers .micro{font-size:8px;letter-spacing:.03em;line-height:1.25;overflow-wrap:anywhere}
+ #research #dataset-track .num{font-size:22px;letter-spacing:-.06em;margin:4px 0 7px}
+ #research #dataset-track .delta{font-size:15px;margin:3px 0}
+ #research #dataset-track .numbers svg{height:auto;max-height:70px;width:100%;margin-top:4px}
+ #research #dataset-track>.dataset::after{content:"Explore data ↗";color:#0e5c45;font-size:11px;font-weight:600;border-top:1px solid #e2e8e4;margin-top:7px;padding-top:9px}
+ .dataset-controls{margin-top:5px}
+}
+@media(prefers-reduced-motion:reduce){#dataset-track{transition:none!important}#dataset-dots button::before{transition:none}}
+</style>
 <script src="scripts/mobile.js"></script>
 </body>
 </html>
