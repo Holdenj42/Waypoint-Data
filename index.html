@@ -390,12 +390,12 @@ body.labpage>:is(main,footer){display:none}
 @media(max-width:600px){.lab{padding:40px 0}.lab .dataset{padding:18px}.lab .lh{gap:11px}.lab .micro{font-size:10px}.lab .go,.lab button{padding:9px;font-size:12px}.lab .numbers{grid-template-columns:48% 52%}.lab .intro{margin:24px 0}.lab .intro p{font-size:16px}.lab .desk{margin-top:18px;padding-top:20px}.lab .ghost{height:110px}.lab .rail button{font-size:12px;padding:10px 8px}.lab .lh .go{margin-left:auto}}
 </style>
 <section class="lab" id="research"><div class="wrap"><div class="kicker">Waypoint research</div>
-<div class="lh"><h2>Interactive Datasets</h2><div id="labmode"></div></div>
+<div class="lh"><h2>Interactive Datasets</h2><div id="labmode"><a class="source" href="#research/all" style="white-space:nowrap;font-size:14px;font-weight:600">See more →</a></div></div>
 <p>Pick a question, explore the numbers and see how the answer changes with time.</p>
 <div id="open-data" class="duo"></div>
 <div class="lh"><p id="labnote" style="font-size:14px"></p><a class="source" href="#data-sources">Browse data sources ↓</a></div>
 <details id="data-sources" class="notes"><summary>Data sources &amp; methods</summary>
-<p>Big Bend uses 564 monthly NPS records from 1979 through 2025. Open the dataset to download the CSV. Texas includes 269 months of U.S. Census Bureau business applications from July 2004 through November 2026. Data center capacity uses EIA 2024–2025 state electricity price benchmarks with clearly labeled modeled scenarios.</p>
+<p>Big Bend uses 564 monthly NPS records from 1979 through 2025. Open the dataset to download the CSV. Texas includes 269 months of U.S. Census Bureau business applications from July 2004 through November 2026. Data center growth uses Epoch AI site milestones, Census private construction spending and CBRE wholesale market inventory.</p>
 <div id="labrefs"></div><p>The Big Bend source package is available under CC0 1.0. Waypoint calculated the comparisons and rolling averages.</p></details>
 </div></section>
 <style>
@@ -813,7 +813,7 @@ const el=id=>document.getElementById(id),fmt=n=>n.toLocaleString('en-US'),pct=(n
 const sets=[
 {slug:'big-bend',name:'Big Bend visitation',type:'Public lands',question:'Big Bend visitation',source:'National Park Service',url:'https://www.nps.gov/subjects/socialscience/visitor-use-statistics-dashboard.htm',sourceName:'Visitor Use Statistics',unit:'Visits',metric:'Recreation visits',why:'A recreation visit counts a visit to the park. One person can visit more than once. Monthly totals alone cannot tell you how crowded a particular trail felt.',test:'Compare a month with the same month a year earlier. Does the busiest month also have the fastest growth?',base:[32,39,61,48,34,22,18,17,26,45,51,49]},
 {slug:'texas-business',name:'Texas business applications',type:'Business activity',question:'Are more Texans applying to start businesses than a year ago?',source:'U.S. Census Bureau',url:'https://www.census.gov/econ/bfs/data.html',sourceName:'Business Formation Statistics',unit:'Applications',metric:'Business applications',why:'Use the monthly Business Applications series for Texas, without seasonal adjustment. An application is an early signal of intent. It does not establish that a business opened or hired anyone.',test:'Look for a January jump. Does it still look unusual when you compare it with last January instead of December?',base:[47,39,44,42,43,41,40,43,38,41,34,32]},
-{slug:'data-center-capacity',name:'The economics of data center capacity',type:'Infrastructure economics',source:'U.S. Energy Information Administration',url:'https://www.eia.gov/electricity/annual/table.php?t=epa_02_10',sourceName:'Electric Power Annual, Table 2.10'}];
+{slug:'data-center-capacity',name:'The data center buildout',type:'Infrastructure economics',source:'Epoch AI',url:'https://epoch.ai/data/ai-data-centers',sourceName:'AI data centers'}];
 let demo=false,metric=0,range=24,current=null;
 const dates=i=>new Date(2023,i,1).toLocaleDateString('en-US',{month:'short',year:'numeric'});
 const series=d=>Array.from({length:48},(_,i)=>d.base[i%12]*1000+Math.floor(i/12)*1250+Math.round(3450*Math.sin(i*1.71+sets.indexOf(d))));
@@ -885,7 +885,7 @@ function fieldWeather(){
 }
 function bend(){
  el('labdetail').innerHTML=`<div class="wrap b7">
- <div class="lh"><a href="#research" class="back">← Interactive Datasets</a>${dl}</div>
+ <div class="lh"><a href="#research/all" class="back">← Interactive Datasets</a>${dl}</div>
  <div class="bintro"><div class="kicker">Waypoint Research · National parks</div><h2>Big Bend visitation</h2>
  <p>In 2025, Big Bend recorded 6,646 more visits than in 2024. June through August alone added 13,761. Across the other nine months, visits fell by 7,115.</p></div>
  <div class="bstats">${[['2025 visits','568,104','+1.2% from 2024'],['Busiest month','106,911','March 2025 · 47-year high'],['Summer growth','+26.4%','Jun–Aug 2025 vs. 2024']].map(a=>'<div><div class="micro">'+a[0]+'</div><b>'+a[1]+'</b><small>'+a[2]+'</small></div>').join('')}</div>
@@ -995,7 +995,7 @@ function cards(){
  const pts=a.map((v,i)=>(8+i*9.4)+','+(110-90*(v-450000)/150000)).join(' ');
  el('labnote').textContent='Download source records inside each dataset.';
  el('open-data').innerHTML=bendCard()+`<a class="dataset" href="#research/texas-business"><div class="lh"><span class="micro status">Census · Jul 2004–Nov 2026</span><span class="go">Explore data <b>↗</b></span></div><h3>Texas business applications</h3><p>Filings rose in Texas. Did more applicants plan to put someone on payroll?</p><div class="numbers"><div><div class="micro">Jan–Nov 2026</div><div class="num">531,838</div><div class="micro">Year over year</div><div class="delta">+5.4%</div></div>
- <svg viewBox="0 0 234 130" role="img" aria-label="Trailing 12-month filings, December 2024 to November 2026"><defs><linearGradient id="txfill" x2="0" y2="1"><stop stop-color="#85b89f" stop-opacity=".55"/><stop offset="1" stop-color="white"/></linearGradient></defs><polygon points="8,113 ${pts} 224.2,113" fill="url(#txfill)"/><polyline points="${pts}" stroke="#0e5c45" fill="none" stroke-width="2"/><circle cx="224.2" cy="${110-90*(a.at(-1)-450000)/150000}" r="3" fill="#ff6a00"/><text x="8" y="128" font-size="10" fill="#526a60">12-month total · Nov 2026</text></svg></div></a>`+WaypointDataCenter.card();
+ <svg viewBox="0 0 234 130" role="img" aria-label="Trailing 12-month filings, December 2024 to November 2026"><defs><linearGradient id="txfill" x2="0" y2="1"><stop stop-color="#85b89f" stop-opacity=".55"/><stop offset="1" stop-color="white"/></linearGradient></defs><polygon points="8,113 ${pts} 224.2,113" fill="url(#txfill)"/><polyline points="${pts}" stroke="#0e5c45" fill="none" stroke-width="2"/><circle cx="224.2" cy="${110-90*(a.at(-1)-450000)/150000}" r="3" fill="#ff6a00"/><text x="8" y="128" font-size="10" fill="#526a60">12-month total · Nov 2026</text></svg></div></a>`;
 }
 const txNames=['All applications','High propensity','Planned wages','Planned wage share','Long-term trend'];
 const txDescs=['Business applications per month','Applications with characteristics Census associates with a higher likelihood of becoming employers','Applications listing a first wage date','Percentage of all applications listing a first wage date','Total applications over the 12 months ending in each displayed month'];
@@ -1006,7 +1006,7 @@ function detail(){
  if(current===sets[2]){WaypointDataCenter.render(el('labdetail'));return}
  if(current===sets[0]){tab=0;span=47;early=1980;late=2016;bend();return}
  ty=2026;tm=0;
- el('labdetail').innerHTML=`<div class="wrap b7"><div class="lh"><a href="#research" class="back">← Interactive Datasets</a>${txLink}</div>
+ el('labdetail').innerHTML=`<div class="wrap b7"><div class="lh"><a href="#research/all" class="back">← Interactive Datasets</a>${txLink}</div>
  <div class="bintro"><div class="kicker">Waypoint Research · Business activity</div><h2>Texas business applications</h2>
  <p>Texas recorded 27,108 more business applications in the first eleven months of 2026 than a year earlier. Yet 8,220 fewer applications listed a date for paying the first wages.</p></div>
  <div class="bstats">${[['All applications','531,838','+5.4%'],['High propensity','142,896','+2.3%'],['With planned wages','41,457','−16.5%']].map(a=>'<div><div class="micro">'+a[0]+'</div><b>'+a[1]+'</b><small>'+a[2]+' · Jan–Nov 2026 vs. 2025</small></div>').join('')}</div>
@@ -1070,8 +1070,15 @@ function draw(){
 }
 
 function labRoute(){
+ const all=location.hash==='#research/all';
  current=sets.find(d=>location.hash==='#research/'+d.slug);
- document.body.classList.toggle('labpage',!!current);el('labdetail').hidden=!current;
+ document.body.classList.toggle('labpage',!!current||all);el('labdetail').hidden=!current&&!all;
+ if(all){
+   el('labdetail').onclick=null;el('labdetail').onchange=null;el('labdetail').onkeydown=null;
+   el('labdetail').innerHTML='<div class="wrap b7"><div class="lh"><a href="#research" class="back">← Back to Waypoint Data</a></div><div class="bintro"><h2>Interactive Datasets</h2><p>Explore the full collection of Waypoint research datasets.</p></div><div class="duo">'+el('open-data').innerHTML+WaypointDataCenter.card()+'</div></div>';
+   document.title='Waypoint Data · Interactive Datasets';scrollTo({top:0,behavior:'instant'});return;
+ }
+
  if(current){metric=0;range=24;detail();document.title='Waypoint Data · '+current.name;scrollTo({top:0,behavior:'instant'})}
  else if(location.hash==='#data-sources'){el('data-sources').open=true;el('data-sources').scrollIntoView()}
  else if(['#research','#open-data','#about','#top','#subscribe'].includes(location.hash)){el(location.hash.slice(1)).scrollIntoView({behavior:'instant'})}
